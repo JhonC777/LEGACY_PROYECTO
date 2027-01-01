@@ -1,36 +1,69 @@
 import { withLegacyName } from '@/components/brand/LegacyName'
 
-const PILLARS = [
-  { key: 'identidad', num: 'I', label: 'Representar', hint: 'Un espacio digital que refleja la identidad, la historia y la esencia de cada institución.' },
-  { key: 'proyectar', num: 'II', label: 'Proyectar', hint: 'Actividades, proyectos y logros que permiten mostrar el trabajo de toda la comunidad educativa.' },
-  { key: 'gestionar', num: 'III', label: 'Organizar', hint: 'Contenido estructurado y herramientas para que el personal autorizado mantenga la información institucional.' },
-  { key: 'acompanar', num: 'IV', label: 'Acompañar', hint: 'Implementación, personalización, publicación, soporte y mantenimiento a cargo de Alpha Core Solutions.' },
+const CAPABILITIES = [
+  {
+    key: 'identity',
+    index: '01',
+    eyebrow: 'Identidad institucional',
+    title: 'Una presencia que representa.',
+    description: 'La esencia, la historia y la identidad de cada institución toman forma en un espacio digital propio.',
+    className: 'is-featured',
+  },
+  {
+    key: 'community',
+    index: '02',
+    eyebrow: 'Comunidad y proyección',
+    title: 'El trabajo merece ser visible.',
+    description: 'Proyectos, actividades e iniciativas encuentran un lugar para compartirse y trascender.',
+    className: 'is-community',
+  },
+  {
+    key: 'management',
+    index: '03',
+    eyebrow: 'Gestión de contenidos',
+    title: 'Información con estructura.',
+    description: 'Una experiencia organizada para publicar y mantener el contenido institucional con claridad.',
+    className: 'is-management',
+  },
+  {
+    key: 'partnership',
+    index: '04',
+    eyebrow: 'Implementación y continuidad',
+    title: 'Tecnología con respaldo.',
+    description: 'Alpha Core Solutions desarrolla, implementa, personaliza y acompaña cada solución institucional.',
+    className: 'is-partnership',
+  },
 ] as const
 
-/** Los cuatro pilares de la propuesta institucional de LEGACY. */
+/** Presentación editorial de la propuesta de valor de LEGACY. */
 export function HomePurpose() {
   return (
-    <section className="home-purpose-v3" aria-labelledby="home-purpose-title">
-      <header className="home-section-head is-center home-reveal">
-        <p className="home-eyebrow">{withLegacyName('Sobre LEGACY')}</p>
-        <h2 id="home-purpose-title" className="home-section-title">
-          Una presencia digital con propósito
-        </h2>
-        <p className="home-pillars-line" aria-hidden>
-          Representar <i>·</i> Proyectar <i>·</i> Organizar <i>·</i> Acompañar
+    <section className="home-purpose-v3 home-capabilities" aria-labelledby="home-purpose-title">
+      <header className="home-capabilities-intro home-reveal">
+        <div>
+          <p className="home-eyebrow">{withLegacyName('La propuesta LEGACY')}</p>
+          <h2 id="home-purpose-title" className="home-section-title">
+            Una plataforma. Una identidad propia. Una presencia que trasciende.
+          </h2>
+        </div>
+        <p className="home-capabilities-lede">
+          Tecnología, diseño y acompañamiento para que cada institución proyecte quién es y el valor de lo que construye.
         </p>
       </header>
-      <ol className="home-pillars">
-        {PILLARS.map((pillar) => (
-          <li key={pillar.key} className="home-pillar home-reveal">
-            <span className="home-pillar-num" aria-hidden>
-              {pillar.num}
-            </span>
-            <h3>{pillar.label}</h3>
-            <p>{pillar.hint}</p>
-          </li>
+
+      <div className="home-capabilities-grid">
+        {CAPABILITIES.map((item) => (
+          <article key={item.key} className={`home-capability ${item.className} home-reveal`}>
+            <div className="home-capability-top">
+              <span className="home-capability-index">{item.index}</span>
+              <span className="home-capability-rule" aria-hidden />
+            </div>
+            <p className="home-capability-eyebrow">{item.eyebrow}</p>
+            <h3>{item.title}</h3>
+            <p className="home-capability-description">{item.description}</p>
+          </article>
         ))}
-      </ol>
+      </div>
     </section>
   )
 }
