@@ -1,28 +1,21 @@
 import { usePageMeta } from '@/lib/usePageMeta'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import '@/styles/home.css'
-import { AccessModeDialog } from '@/components/entry/AccessModeDialog'
 import { HomePurpose } from '@/components/entry/HomePurpose'
 import { HomeExpansion } from '@/components/entry/HomeExpansion'
-import { InstitutionSelector } from '@/components/entry/InstitutionSelector'
 import { HomeHeader } from '@/components/entry/HomeHeader'
 import { LegacyMark } from '@/components/brand/LegacyMark'
 import { LegacyWordmark } from '@/components/brand/LegacyWordmark'
 import { withLegacyName } from '@/components/brand/LegacyName'
 import { HomeHero } from '@/components/home/HomeHero'
-import { scrollLegacyElementIntoView } from '@/lib/legacyScroll'
-import { MOCK_INSTITUTIONS, type Institution } from '@/data/mockInstitutions'
 
 export function HomeEntry() {
   usePageMeta({})
   const navigate = useNavigate()
-  const [selected, setSelected] = useState<Institution | null>(null)
-  const [dialogOpen, setDialogOpen] = useState(false)
   const stageRef = useRef<HTMLDivElement>(null)
 
-  /* Revelado suave de las secciones al entrar en vista (solo clases; nada inline). */
   useEffect(() => {
     const root = stageRef.current
     if (!root) return
@@ -47,69 +40,25 @@ export function HomeEntry() {
     return () => io.disconnect()
   }, [])
 
-  const handleSelect = (institution: Institution) => {
-    if (!institution.isActive) return
-    setSelected(institution)
-    setDialogOpen(true)
-  }
-
-  const handleExploreAll = () => navigate('/explorar')
-
-  const handleGuestAccess = (institution: Institution) => {
-    setDialogOpen(false)
-    navigate(`/instituciones/${institution.slug}`)
-  }
-
-  const handleAdminAccess = (institution: Institution) => {
-    setDialogOpen(false)
-    navigate(`/admin/login?institution=${institution.slug}`)
-  }
-
-  const scrollToId = (id: string, fallback?: string) => {
-    const section = document.getElementById(id)
-    if (section && scrollLegacyElementIntoView(section, 'start')) return
-    if (fallback) navigate(fallback)
+  const goToInstitutions = () => navigate('/instituciones')
+  const scrollToPurpose = () => {
+    document.getElementById('home-propuesta')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
   return (
     <main className="app-shell home-v3">
-      <HomeHeader onInstitutions={() => scrollToId('home-instituciones')} />
-
-      <div
-        ref={stageRef}
-        className="home-entry-stage legacy-hidden-scroll home-v3-stage"
-      >
+      <HomeHeader onInstitutions={goToInstitutions} />
+      <div ref={stageRef} className="home-entry-stage legacy-hidden-scroll home-v3-stage">
         <HomeHero
-          onExplore={() => navigate('/instituciones')}
-          onInstitutions={() => scrollToId('home-instituciones')}
-          onScrollCue={() => scrollToId('home-instituciones')}
+          onExplore={() => navigate('/explorar')}
+          onInstitutions={goToInstitutions}
+          onScrollCue={scrollToPurpose}
         />
-
-        <section id="home-instituciones" className="home-section" aria-label="Instituciones">
-          <div className="home-container">
-            <InstitutionSelector
-              institutions={MOCK_INSTITUTIONS}
-              onSelect={handleSelect}
-              onExploreAll={handleExploreAll}
-            />
-          </div>
-        </section>
 
         <div className="home-section">
           <div className="home-container">
             <HomePurpose />
-            <HomeExpansion onInstitutions={() => scrollToId('home-instituciones')} />
-            <div className="home-closing home-reveal">
-              <p className="home-closing-line">
-                <span>Una identidad propia</span>
-                <i aria-hidden>◆</i>
-                <span>Una presencia digital que trasciende</span>
-              </p>
-              <button type="button" className="home-btn is-gold" onClick={() => scrollToId('home-instituciones')}>
-                Conocer los espacios institucionales
-                <ArrowRight className="home-btn-icon" aria-hidden />
-              </button>
-            </div>
+            <HomeExpansion onInstitutions={goToInstitutions} />
           </div>
         </div>
 
@@ -127,9 +76,8 @@ export function HomeEntry() {
             </div>
             <nav className="home-footer-nav" aria-label="LEGACY">
               <p className="home-footer-h">LEGACY</p>
-              <Link to="/instituciones">Instituciones</Link>
-              <Link to="/explorar">Explorar</Link>
-              <Link to="/explorar#categorias">Categorías</Link>
+              <Link to="/instituciones">Conocer instituciones</Link>
+              <Link to="/explorar">Explorar la plataforma</Link>
             </nav>
             <nav className="home-footer-nav" aria-label="Plataforma">
               <p className="home-footer-h">Plataforma</p>
@@ -142,14 +90,6 @@ export function HomeEntry() {
           </div>
         </footer>
       </div>
-
-      <AccessModeDialog
-        institution={selected}
-        open={dialogOpen}
-        onClose={() => setDialogOpen(false)}
-        onGuestAccess={handleGuestAccess}
-        onAdminAccess={handleAdminAccess}
-      />
     </main>
   )
 }
