@@ -129,7 +129,7 @@ export function HomeEntry() {
       >
         <HomeHero
           onExplore={() => navigate('/instituciones')}
-          onFragments={() => scrollToId('home-instituciones')}
+          onInstitutions={() => scrollToId('home-instituciones')}
           onScrollCue={() => scrollToId('home-instituciones')}
         />
 
