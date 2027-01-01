@@ -3,17 +3,9 @@ import { useLayoutEffect, useRef } from 'react'
 import { createHero, SLOGAN_ENDINGS } from '@/components/home/particles/heroController'
 import { SHAPE_TOTAL } from '@/components/home/particles/shapes'
 
-export type HomeHeroStats = {
-  projects: number
-  participants: number
-  categories: number
-  years: string | null
-}
-
 type HomeHeroProps = {
-  stats: HomeHeroStats
   onExplore: () => void
-  onFragments?: () => void
+  onInstitutions?: () => void
   onScrollCue: () => void
 }
 
@@ -21,7 +13,7 @@ type HomeHeroProps = {
  * Hero comercial de LEGACY. Conserva el sistema original de partículas,
  * figuras, interacción y animación tipográfica.
  */
-export function HomeHero({ onExplore, onFragments, onScrollCue }: HomeHeroProps) {
+export function HomeHero({ onExplore, onInstitutions, onScrollCue }: HomeHeroProps) {
   const heroRef = useRef<HTMLElement>(null)
   const innerRef = useRef<HTMLDivElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
@@ -108,8 +100,8 @@ export function HomeHero({ onExplore, onFragments, onScrollCue }: HomeHeroProps)
               Conocer LEGACY
               <ArrowRight className="home-btn-icon" aria-hidden />
             </button>
-            {onFragments ? (
-              <button type="button" className="home-btn is-ghost" onClick={onFragments}>
+            {onInstitutions ? (
+              <button type="button" className="home-btn is-ghost" onClick={onInstitutions}>
                 Soy una institución
               </button>
             ) : null}
