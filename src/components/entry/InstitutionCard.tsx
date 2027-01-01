@@ -74,7 +74,8 @@ export function InstitutionCard({ institution, index, onSelect }: InstitutionCar
           <span className="home-house-name">{institution.name}</span>
           <span className="home-house-sub">{institution.description}</span>
         </span>
-      </span>      <span className="home-house-cta">
+      </span>
+      <span className="home-house-cta">
         Conocer espacio
         <ArrowRight className="home-btn-icon" aria-hidden />
       </span>
