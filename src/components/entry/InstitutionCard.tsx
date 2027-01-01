@@ -56,10 +56,7 @@ export function InstitutionCard({ institution, index, onSelect }: InstitutionCar
         <span className="home-house-num" aria-hidden>
           {number}
         </span>
-        <span className="home-badge is-live">
-          <span className="home-dot" aria-hidden />
-          Disponible
-        </span>
+        <span className="home-badge is-live">Espacio institucional</span>
       </span>
       <span className="home-house-id">
         <InstitutionLogo
