@@ -10,63 +10,40 @@ type InstitutionSelectorProps = {
 
 const VISIBLE_COUNT = 3
 
-/** Presenta los espacios institucionales disponibles en LEGACY. */
+/** Presenta los espacios institucionales de LEGACY sin lenguaje de disponibilidad limitada. */
 export function InstitutionSelector({
   institutions,
   onSelect,
   onExploreAll,
 }: InstitutionSelectorProps) {
-  const visible = institutions.slice(0, VISIBLE_COUNT)
-  const open = visible.filter((institution) => institution.isActive)
-  const soon = visible.filter((institution) => !institution.isActive)
-  const empty = visible.length === 0
+  const visible = institutions.filter((institution) => institution.isActive).slice(0, VISIBLE_COUNT)
 
   return (
     <div className="home-houses">
       <header className="home-section-head home-reveal">
-        <p className="home-eyebrow">Espacios institucionales</p>
-        <h2 className="home-section-title">Instituciones</h2>
+        <p className="home-eyebrow">Presencia institucional</p>
+        <h2 className="home-section-title">Espacios que representan comunidades.</h2>
         <p className="home-section-sub">
-          Cada institución puede contar con un espacio digital propio para presentar su identidad,
-          comunidad, actividades y proyectos. Actualmente está disponible Fe y Alegría; otras
-          instituciones podrán incorporarse.
+          Cada implementación de LEGACY se adapta a la identidad, la estructura y las necesidades de su institución.
+          Un entorno digital propio para comunicar, organizar y proyectar su trabajo.
         </p>
-        {!empty ? (
-          <p className="home-pill-note">
-            <span className="home-dot" aria-hidden />
-            {open.length} disponible
-            {soon.length > 0 ? ` · ${soon.length} próxima${soon.length === 1 ? '' : 's'}` : null}
-          </p>
-        ) : null}
       </header>
 
-      {empty ? (
-        <p className="home-section-sub" role="status">
-          Aún no hay espacios institucionales publicados.
-        </p>
-      ) : (
-        <div className={soon.length ? 'home-houses-grid' : 'home-houses-grid is-single'}>
-          {open.map((institution) => (
+      {visible.length > 0 ? (
+        <div className={visible.length === 1 ? 'home-houses-grid is-single' : 'home-houses-grid'}>
+          {visible.map((institution, index) => (
             <InstitutionCard
               key={institution.id}
               institution={institution}
-              index={visible.indexOf(institution)}
+              index={index}
               onSelect={onSelect}
             />
           ))}
-          {soon.length ? (
-            <div className="home-houses-soon">
-              {soon.map((institution) => (
-                <InstitutionCard
-                  key={institution.id}
-                  institution={institution}
-                  index={visible.indexOf(institution)}
-                  onSelect={onSelect}
-                />
-              ))}
-            </div>
-          ) : null}
         </div>
+      ) : (
+        <p className="home-section-sub" role="status">
+          Los espacios institucionales se presentan desde una experiencia unificada de LEGACY.
+        </p>
       )}
 
       <div className="home-houses-more home-reveal">
