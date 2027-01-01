@@ -3,7 +3,6 @@ import { withLegacyName } from '@/components/brand/LegacyName'
 const CAPABILITIES = [
   {
     key: 'identity',
-    index: '01',
     eyebrow: 'Identidad institucional',
     title: 'Una presencia que representa.',
     description: 'La esencia, la historia y la identidad de cada institución toman forma en un espacio digital propio.',
@@ -11,7 +10,6 @@ const CAPABILITIES = [
   },
   {
     key: 'community',
-    index: '02',
     eyebrow: 'Comunidad y proyección',
     title: 'El trabajo merece ser visible.',
     description: 'Proyectos, actividades e iniciativas encuentran un lugar para compartirse y trascender.',
@@ -19,7 +17,6 @@ const CAPABILITIES = [
   },
   {
     key: 'management',
-    index: '03',
     eyebrow: 'Gestión de contenidos',
     title: 'Información con estructura.',
     description: 'Una experiencia organizada para publicar y mantener el contenido institucional con claridad.',
@@ -27,7 +24,6 @@ const CAPABILITIES = [
   },
   {
     key: 'partnership',
-    index: '04',
     eyebrow: 'Implementación y continuidad',
     title: 'Tecnología con respaldo.',
     description: 'Alpha Core Solutions desarrolla, implementa, personaliza y acompaña cada solución institucional.',
@@ -55,7 +51,6 @@ export function HomePurpose() {
         {CAPABILITIES.map((item) => (
           <article key={item.key} className={`home-capability ${item.className} home-reveal`}>
             <div className="home-capability-top">
-              <span className="home-capability-index">{item.index}</span>
               <span className="home-capability-rule" aria-hidden />
             </div>
             <p className="home-capability-eyebrow">{item.eyebrow}</p>
