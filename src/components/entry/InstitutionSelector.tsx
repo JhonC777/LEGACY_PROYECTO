@@ -12,7 +12,7 @@ type InstitutionSelectorProps = {
 
 const VISIBLE_COUNT = 3
 
-/** Casas del archivo: la abierta en grande; las próximas, en fichas discretas. */
+/** Presenta los espacios institucionales disponibles en LEGACY. */
 export function InstitutionSelector({
   institutions,
   onSelect,
@@ -28,11 +28,12 @@ export function InstitutionSelector({
   return (
     <div className="home-houses">
       <header className="home-section-head home-reveal">
-        <p className="home-eyebrow">Casas del archivo</p>
+        <p className="home-eyebrow">Espacios institucionales</p>
         <h2 className="home-section-title">Instituciones</h2>
         <p className="home-section-sub">
-          Cada institución conserva su propio archivo académico. Hoy está abierta Fe y Alegría; las
-          demás casas siguen en preparación.
+          Cada institución puede contar con un espacio digital propio para presentar su identidad,
+          comunidad, actividades y proyectos. Actualmente está disponible Fe y Alegría; otras
+          instituciones podrán incorporarse.
         </p>
         {!empty ? (
           <p className="home-pill-note">
@@ -45,7 +46,7 @@ export function InstitutionSelector({
 
       {empty ? (
         <p className="home-section-sub" role="status">
-          Aún no hay casas publicadas en el archivo.
+          Aún no hay espacios institucionales publicados.
         </p>
       ) : (
         <div className={soon.length ? 'home-houses-grid' : 'home-houses-grid is-single'}>
@@ -77,7 +78,7 @@ export function InstitutionSelector({
       <div className="home-houses-more home-reveal">
         <button type="button" className="home-text-link" onClick={onExploreAll}>
           <Compass className="home-text-link-icon" aria-hidden />
-          Explorar el archivo público
+          Explorar LEGACY
         </button>
       </div>
     </div>
