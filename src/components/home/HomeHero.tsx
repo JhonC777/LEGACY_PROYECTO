@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react'
 import { useLayoutEffect, useRef } from 'react'
 import { createHero, SLOGAN_ENDINGS } from '@/components/home/particles/heroController'
 import { SHAPE_TOTAL } from '@/components/home/particles/shapes'
+import { withLegacyName } from '@/components/brand/LegacyName'
 
 type HomeHeroProps = {
   onExplore: () => void
@@ -97,7 +98,7 @@ export function HomeHero({ onExplore, onInstitutions, onScrollCue }: HomeHeroPro
 
           <div className="home-hero-cta" data-intro="6">
             <button type="button" className="home-btn is-gold" onClick={onExplore}>
-              Conocer LEGACY
+              {withLegacyName('Conocer LEGACY')}
               <ArrowRight className="home-btn-icon" aria-hidden />
             </button>
             {onInstitutions ? (
@@ -117,7 +118,7 @@ export function HomeHero({ onExplore, onInstitutions, onScrollCue }: HomeHeroPro
               <i />
             </span>
             <div className="home-relationship-product">
-              <strong>LEGACY</strong>
+              <strong>{withLegacyName('LEGACY')}</strong>
               <span>Solución digital educativa</span>
             </div>
           </div>
@@ -136,7 +137,7 @@ export function HomeHero({ onExplore, onInstitutions, onScrollCue }: HomeHeroPro
       </div>
 
       <button type="button" className="home-scroll-cue" data-intro="8" onClick={onScrollCue}>
-        <span>Descubre LEGACY</span>
+        <span>{withLegacyName('Descubre LEGACY')}</span>
         <i aria-hidden><b /></i>
       </button>
     </section>
