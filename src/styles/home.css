@@ -1331,6 +1331,8 @@ button.home-house {
 }
 
 @media (max-width: 899px) {
+  .home-hero { min-height: max(760px, var(--home-hero-h)); }
+
   .home-hero-main-title {
     max-width: 18ch;
     font-size: clamp(32px, 5.6vw, 46px);
