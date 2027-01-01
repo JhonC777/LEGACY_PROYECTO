@@ -8,7 +8,7 @@ import { HomeFeaturedRail } from '@/components/entry/HomeFeaturedRail'
 import { HomePurpose } from '@/components/entry/HomePurpose'
 import type { InstitutionFacts } from '@/components/entry/InstitutionCard'
 import { InstitutionSelector } from '@/components/entry/InstitutionSelector'
-import { ExploreHeader } from '@/components/explore/ExploreHeader'
+import { HomeHeader } from '@/components/entry/HomeHeader'
 import { LegacyMark } from '@/components/brand/LegacyMark'
 import { LegacyWordmark } from '@/components/brand/LegacyWordmark'
 import { withLegacyName } from '@/components/brand/LegacyName'
@@ -137,7 +137,7 @@ export function HomeEntry() {
 
   return (
     <main className="app-shell home-v3">
-      <ExploreHeader />
+      <HomeHeader onInstitutions={() => scrollToId('home-instituciones')} />
 
       <div
         ref={stageRef}
