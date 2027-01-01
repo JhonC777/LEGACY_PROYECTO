@@ -1954,3 +1954,78 @@ button.home-house {
     height: 64%;
   }
 }
+
+
+/* Corrección de composición móvil: anula los spans heredados del mosaico anterior. */
+@media (max-width: 760px) {
+  .home-capabilities-editorial .home-capabilities-stage {
+    display: block;
+    width: 100%;
+  }
+
+  .home-capabilities-editorial .home-capabilities-grid {
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+    gap: 14px;
+  }
+
+  .home-capabilities-editorial .home-capability-editorial,
+  .home-capabilities-editorial .home-capability-editorial.is-identity,
+  .home-capabilities-editorial .home-capability-editorial.is-community,
+  .home-capabilities-editorial .home-capability-editorial.is-management,
+  .home-capabilities-editorial .home-capability-editorial.is-partnership {
+    grid-column: 1 / -1 !important;
+    grid-row: auto !important;
+    width: 100%;
+    min-width: 0;
+    min-height: 206px;
+    flex-direction: row;
+  }
+
+  .home-capabilities-editorial .home-capability-visual {
+    flex: 0 0 32%;
+    min-width: 96px;
+  }
+
+  .home-capabilities-editorial .home-capability-content {
+    min-width: 0;
+    padding: 20px 17px;
+  }
+
+  .home-capabilities-editorial .home-capability-editorial h3 {
+    max-width: 18ch;
+    font-size: clamp(19px, 5vw, 23px);
+    overflow-wrap: normal;
+  }
+
+  .home-capabilities-editorial .home-capability-editorial .home-capability-description {
+    font-size: 13px;
+    line-height: 1.48;
+  }
+
+  .home-capabilities-editorial .home-capabilities-seal {
+    position: relative;
+    inset: auto;
+    width: 58px;
+    margin: 18px auto 0;
+    transform: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .home-capabilities-editorial .home-capability-visual {
+    flex-basis: 28%;
+    min-width: 82px;
+  }
+
+  .home-capabilities-editorial .home-capability-content {
+    padding: 18px 13px;
+  }
+
+  .home-capabilities-editorial .home-capability-editorial .home-capability-eyebrow {
+    font-size: 8px;
+    letter-spacing: 0.12em;
+  }
+}
