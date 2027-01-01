@@ -1660,3 +1660,18 @@ button.home-house {
     right: 16px;
   }
 }
+
+
+/* Ballet es la firma del nombre del producto, también en la relación empresarial. */
+.home-relationship-product .legacy-name {
+  font-size: 1.55em;
+  vertical-align: -0.18em;
+  color: var(--home-gold-soft);
+}
+
+.home-btn .legacy-name,
+.home-scroll-cue .legacy-name,
+.home-text-link .legacy-name {
+  font-size: 1.3em;
+  vertical-align: -0.13em;
+}
