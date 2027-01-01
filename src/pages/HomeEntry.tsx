@@ -146,7 +146,7 @@ export function HomeEntry() {
         <HomeHero
           stats={totals}
           onExplore={() => navigate('/instituciones')}
-          onFragments={featured.length > 0 ? () => scrollToId('home-fragmentos', PILOT_CATALOG_PATH) : undefined}
+          onFragments={() => scrollToId('home-instituciones')}
           onScrollCue={() => scrollToId('home-instituciones')}
         />
 
