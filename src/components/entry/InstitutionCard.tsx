@@ -2,19 +2,10 @@ import { ArrowRight } from 'lucide-react'
 import { InstitutionLogo } from '@/components/institution/InstitutionLogo'
 import type { Institution } from '@/data/mockInstitutions'
 
-export type InstitutionFacts = {
-  projects: number
-  participants: number
-  categories: number
-  years: string | null
-}
-
 type InstitutionCardProps = {
   institution: Institution
   index: number
   onSelect: (institution: Institution) => void
-  projectCount?: number
-  facts?: InstitutionFacts
 }
 
 function initials(name: string) {
@@ -28,10 +19,10 @@ function initials(name: string) {
 }
 
 /**
- * Ficha de casa del archivo. Nombres y descripciones completos (sin recortes);
+ * Ficha de espacio institucional. Nombres y descripciones completos (sin recortes);
  * en móvil el contenido se apila para que nada quede apretado.
  */
-export function InstitutionCard({ institution, index, onSelect, projectCount, facts }: InstitutionCardProps) {
+export function InstitutionCard({ institution, index, onSelect }: InstitutionCardProps) {
   const number = String(index + 1).padStart(2, '0')
 
   if (!institution.isActive) {
@@ -54,7 +45,6 @@ export function InstitutionCard({ institution, index, onSelect, projectCount, fa
     )
   }
 
-  const count = facts?.projects ?? projectCount
   return (
     <button
       type="button"
@@ -84,39 +74,8 @@ export function InstitutionCard({ institution, index, onSelect, projectCount, fa
           <span className="home-house-name">{institution.name}</span>
           <span className="home-house-sub">{institution.description}</span>
         </span>
-      </span>
-      {facts && facts.projects > 0 ? (
-        <span className="home-house-facts">
-          <span>
-            <span className="home-house-fact-label">Proyectos</span>
-            <span className="home-house-fact-value">{facts.projects}</span>
-          </span>
-          {facts.participants > 0 ? (
-            <span>
-              <span className="home-house-fact-label">Participantes</span>
-              <span className="home-house-fact-value">{facts.participants}</span>
-            </span>
-          ) : null}
-          {facts.categories > 0 ? (
-            <span>
-              <span className="home-house-fact-label">Categorías</span>
-              <span className="home-house-fact-value">{facts.categories}</span>
-            </span>
-          ) : null}
-          {facts.years ? (
-            <span>
-              <span className="home-house-fact-label">Periodo</span>
-              <span className="home-house-fact-value">{facts.years}</span>
-            </span>
-          ) : null}
-        </span>
-      ) : typeof count === 'number' && count > 0 ? (
-        <span className="home-house-sub">
-          {count} proyecto{count === 1 ? '' : 's'}
-        </span>
-      ) : null}
-      <span className="home-house-cta">
-        Entrar al archivo
+      </span>      <span className="home-house-cta">
+        Conocer espacio
         <ArrowRight className="home-btn-icon" aria-hidden />
       </span>
     </button>
