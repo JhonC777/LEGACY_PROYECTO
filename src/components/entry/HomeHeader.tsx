@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import '@/styles/header.css'
 import { LegacyMark } from '@/components/brand/LegacyMark'
 import { LegacyWordmark } from '@/components/brand/LegacyWordmark'
+import { withLegacyName } from '@/components/brand/LegacyName'
 import {
   MobileNavDrawer,
   usePublishHeaderHeight,
@@ -73,7 +74,7 @@ export function HomeHeader({ onInstitutions }: HomeHeaderProps) {
         id="home-mobile-nav"
         label="Navegación principal"
       >
-        <p className="nav-drawer-label">LEGACY</p>
+        <p className="nav-drawer-label">{withLegacyName('LEGACY')}</p>
         <nav className="flex flex-col gap-2" aria-label="Secciones principales">
           <button type="button" className="nav-drawer-link text-left" onClick={goToInstitutions}>
             Instituciones
