@@ -1,13 +1,11 @@
 import { Compass } from 'lucide-react'
 import type { Institution } from '@/data/mockInstitutions'
-import { InstitutionCard, type InstitutionFacts } from './InstitutionCard'
+import { InstitutionCard } from './InstitutionCard'
 
 type InstitutionSelectorProps = {
   institutions: Institution[]
   onSelect: (institution: Institution) => void
   onExploreAll: () => void
-  projectCounts?: Record<string, number>
-  facts?: Record<string, InstitutionFacts>
 }
 
 const VISIBLE_COUNT = 3
@@ -17,8 +15,6 @@ export function InstitutionSelector({
   institutions,
   onSelect,
   onExploreAll,
-  projectCounts,
-  facts,
 }: InstitutionSelectorProps) {
   const visible = institutions.slice(0, VISIBLE_COUNT)
   const open = visible.filter((institution) => institution.isActive)
@@ -56,8 +52,6 @@ export function InstitutionSelector({
               institution={institution}
               index={visible.indexOf(institution)}
               onSelect={onSelect}
-              projectCount={projectCounts?.[institution.slug]}
-              facts={facts?.[institution.slug]}
             />
           ))}
           {soon.length ? (
