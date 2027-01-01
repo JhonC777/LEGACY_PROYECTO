@@ -5,6 +5,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import '@/styles/home.css'
 import { AccessModeDialog } from '@/components/entry/AccessModeDialog'
 import { HomePurpose } from '@/components/entry/HomePurpose'
+import { HomeExpansion } from '@/components/entry/HomeExpansion'
 import { InstitutionSelector } from '@/components/entry/InstitutionSelector'
 import { HomeHeader } from '@/components/entry/HomeHeader'
 import { LegacyMark } from '@/components/brand/LegacyMark'
@@ -97,6 +98,7 @@ export function HomeEntry() {
         <div className="home-section">
           <div className="home-container">
             <HomePurpose />
+            <HomeExpansion onInstitutions={() => scrollToId('home-instituciones')} />
             <div className="home-closing home-reveal">
               <p className="home-closing-line">
                 <span>Una identidad propia</span>
