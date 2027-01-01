@@ -1,45 +1,18 @@
 import { usePageMeta } from '@/lib/usePageMeta'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import '@/styles/home.css'
 import { AccessModeDialog } from '@/components/entry/AccessModeDialog'
 import { HomePurpose } from '@/components/entry/HomePurpose'
-import type { InstitutionFacts } from '@/components/entry/InstitutionCard'
 import { InstitutionSelector } from '@/components/entry/InstitutionSelector'
 import { HomeHeader } from '@/components/entry/HomeHeader'
 import { LegacyMark } from '@/components/brand/LegacyMark'
 import { LegacyWordmark } from '@/components/brand/LegacyWordmark'
 import { withLegacyName } from '@/components/brand/LegacyName'
 import { HomeHero } from '@/components/home/HomeHero'
-import {
-  resolveInstitutionProjects,
-  useArchiveRevision,
-} from '@/admin/archiveBridge'
-import {
-  getInstitutionBySlug,
-  type DemoProject,
-} from '@/data/demoData'
 import { scrollLegacyElementIntoView } from '@/lib/legacyScroll'
 import { MOCK_INSTITUTIONS, type Institution } from '@/data/mockInstitutions'
-
-/** Datos reales usados únicamente dentro de la ficha de cada institución. */
-function factsOf(projects: DemoProject[]): InstitutionFacts {
-  const people = new Set<string>()
-  const categories = new Set<string>()
-  let min = Infinity
-  let max = -Infinity
-  for (const project of projects) {
-    for (const author of project.authors) people.add(author.name.trim().toLowerCase())
-    if (project.category) categories.add(project.category)
-    if (Number.isFinite(project.year)) {
-      min = Math.min(min, project.year)
-      max = Math.max(max, project.year)
-    }
-  }
-  const years = Number.isFinite(min) ? (min === max ? String(min) : `${min}–${max}`) : null
-  return { projects: projects.length, participants: people.size, categories: categories.size, years }
-}
 
 export function HomeEntry() {
   usePageMeta({})
@@ -47,28 +20,6 @@ export function HomeEntry() {
   const [selected, setSelected] = useState<Institution | null>(null)
   const [dialogOpen, setDialogOpen] = useState(false)
   const stageRef = useRef<HTMLDivElement>(null)
-
-  const archiveRevision = useArchiveRevision()
-  const published = useMemo(() => {
-    const bySlug: Record<string, DemoProject[]> = {}
-    for (const institution of MOCK_INSTITUTIONS) {
-      if (!institution.isActive) continue
-      const demo = getInstitutionBySlug(institution.slug)
-      if (demo) bySlug[institution.slug] = resolveInstitutionProjects(demo, true)
-    }
-    return bySlug
-    // archiveRevision invalida la caché cuando el panel publica cambios
-  }, [archiveRevision])
-
-  const { facts, projectCounts } = useMemo(() => {
-    const factsBySlug: Record<string, InstitutionFacts> = {}
-    const counts: Record<string, number> = {}
-    for (const [slug, projects] of Object.entries(published)) {
-      factsBySlug[slug] = factsOf(projects)
-      if (projects.length > 0) counts[slug] = projects.length
-    }
-    return { facts: factsBySlug, projectCounts: counts }
-  }, [published])
 
   /* Revelado suave de las secciones al entrar en vista (solo clases; nada inline). */
   useEffect(() => {
@@ -139,8 +90,6 @@ export function HomeEntry() {
               institutions={MOCK_INSTITUTIONS}
               onSelect={handleSelect}
               onExploreAll={handleExploreAll}
-              projectCounts={projectCounts}
-              facts={facts}
             />
           </div>
         </section>
