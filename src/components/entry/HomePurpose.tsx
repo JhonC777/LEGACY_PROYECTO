@@ -43,7 +43,7 @@ const CAPABILITIES = [
 /** Composición editorial de la propuesta de valor de LEGACY. */
 export function HomePurpose() {
   return (
-    <section className="home-purpose-v3 home-capabilities home-capabilities-editorial" aria-labelledby="home-purpose-title">
+    <section id="home-propuesta" className="home-purpose-v3 home-capabilities home-capabilities-editorial" aria-labelledby="home-purpose-title">
       <header className="home-capabilities-intro home-reveal">
         <div>
           <p className="home-eyebrow">{withLegacyName('La propuesta LEGACY')}</p>
