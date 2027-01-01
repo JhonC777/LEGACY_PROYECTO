@@ -74,7 +74,7 @@ export function HomePurpose() {
           ))}
         </div>
         <div className="home-capabilities-seal" aria-label="LEGACY">
-          <span className="home-capabilities-seal-script">L</span>
+          <img className="home-capabilities-seal-mark" src="/legacy-emblem.png" alt="" />
         </div>
       </div>
     </section>
