@@ -1207,3 +1207,22 @@
     flex: 0 0 auto;
   }
 }
+
+
+/* Home: el control del menú queda anclado al extremo derecho en móvil. */
+@media (max-width: 1023.98px) {
+  .home-header-tools {
+    margin-left: auto;
+    flex: 0 0 auto;
+    justify-content: flex-end;
+  }
+
+  .home-header-main > .legacy-brand {
+    min-width: 0;
+  }
+
+  .home-header-main > .legacy-brand .legacy-wordmark,
+  .home-header-main > .legacy-brand .legacy-wordmark-text {
+    max-width: 100%;
+  }
+}
