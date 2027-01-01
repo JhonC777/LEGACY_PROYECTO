@@ -4,7 +4,6 @@ import { ArrowRight } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import '@/styles/home.css'
 import { AccessModeDialog } from '@/components/entry/AccessModeDialog'
-import { HomeFeaturedRail } from '@/components/entry/HomeFeaturedRail'
 import { HomePurpose } from '@/components/entry/HomePurpose'
 import type { InstitutionFacts } from '@/components/entry/InstitutionCard'
 import { InstitutionSelector } from '@/components/entry/InstitutionSelector'
@@ -19,13 +18,12 @@ import {
 } from '@/admin/archiveBridge'
 import {
   getInstitutionBySlug,
-  PILOT_CATALOG_PATH,
   type DemoProject,
 } from '@/data/demoData'
 import { scrollLegacyElementIntoView } from '@/lib/legacyScroll'
 import { MOCK_INSTITUTIONS, type Institution } from '@/data/mockInstitutions'
 
-/** Cifras reales a partir de los proyectos publicados (sin inventar datos). */
+/** Datos reales usados únicamente dentro de la ficha de cada institución. */
 function factsOf(projects: DemoProject[]): InstitutionFacts {
   const people = new Set<string>()
   const categories = new Set<string>()
@@ -62,28 +60,14 @@ export function HomeEntry() {
     // archiveRevision invalida la caché cuando el panel publica cambios
   }, [archiveRevision])
 
-  const featured = useMemo(
-    () =>
-      Object.values(published)
-        .flat()
-        .filter((project) => project.isFeatured)
-        .sort(
-          (a, b) =>
-            Number(Boolean(b.isReal)) - Number(Boolean(a.isReal)) ||
-            b.year - a.year ||
-            a.title.localeCompare(b.title, 'es'),
-        )
-        .slice(0, 3),
-    [published],
-  )
-  const { facts, projectCounts, totals } = useMemo(() => {
+  const { facts, projectCounts } = useMemo(() => {
     const factsBySlug: Record<string, InstitutionFacts> = {}
     const counts: Record<string, number> = {}
     for (const [slug, projects] of Object.entries(published)) {
       factsBySlug[slug] = factsOf(projects)
       if (projects.length > 0) counts[slug] = projects.length
     }
-    return { facts: factsBySlug, projectCounts: counts, totals: factsOf(Object.values(published).flat()) }
+    return { facts: factsBySlug, projectCounts: counts }
   }, [published])
 
   /* Revelado suave de las secciones al entrar en vista (solo clases; nada inline). */
@@ -109,7 +93,7 @@ export function HomeEntry() {
     )
     nodes.forEach((node) => io.observe(node))
     return () => io.disconnect()
-  }, [featured.length])
+  }, [])
 
   const handleSelect = (institution: Institution) => {
     if (!institution.isActive) return
@@ -144,7 +128,6 @@ export function HomeEntry() {
         className="home-entry-stage legacy-hidden-scroll home-v3-stage"
       >
         <HomeHero
-          stats={totals}
           onExplore={() => navigate('/instituciones')}
           onFragments={() => scrollToId('home-instituciones')}
           onScrollCue={() => scrollToId('home-instituciones')}
@@ -162,25 +145,17 @@ export function HomeEntry() {
           </div>
         </section>
 
-        {featured.length > 0 ? (
-          <div className="home-section">
-            <div className="home-container">
-              <HomeFeaturedRail projects={featured} onExploreCatalog={handleExploreAll} />
-            </div>
-          </div>
-        ) : null}
-
         <div className="home-section">
           <div className="home-container">
             <HomePurpose />
             <div className="home-closing home-reveal">
               <p className="home-closing-line">
-                <span>Una institución hoy</span>
+                <span>Una identidad propia</span>
                 <i aria-hidden>◆</i>
-                <span>El archivo crece con cada casa</span>
+                <span>Una presencia digital que trasciende</span>
               </p>
-              <button type="button" className="home-btn is-gold" onClick={handleExploreAll}>
-                Explorar el archivo público
+              <button type="button" className="home-btn is-gold" onClick={() => scrollToId('home-instituciones')}>
+                Conocer los espacios institucionales
                 <ArrowRight className="home-btn-icon" aria-hidden />
               </button>
             </div>
@@ -196,30 +171,23 @@ export function HomeEntry() {
                 <LegacyWordmark className="block" />
               </Link>
               <p className="home-footer-slogan">
-                Donde el conocimiento <em>deja legado.</em>
+                El legado de una institución <em>merece trascender.</em>
               </p>
             </div>
-            <nav className="home-footer-nav" aria-label="Archivo">
-              <p className="home-footer-h">Archivo</p>
-              <Link to={PILOT_CATALOG_PATH}>Explorar</Link>
+            <nav className="home-footer-nav" aria-label="LEGACY">
+              <p className="home-footer-h">LEGACY</p>
               <Link to="/instituciones">Instituciones</Link>
+              <Link to="/explorar">Explorar</Link>
               <Link to="/explorar#categorias">Categorías</Link>
-              <Link to="/explorar#proyectos">Destacados</Link>
             </nav>
             <nav className="home-footer-nav" aria-label="Plataforma">
               <p className="home-footer-h">Plataforma</p>
               <Link to="/explorar#mision">{withLegacyName('Sobre LEGACY')}</Link>
-              <Link to="/admin/login">Administrador</Link>
+              <Link to="/admin/login">Administración</Link>
             </nav>
           </div>
           <div className="home-container home-footer-bottom">
-            <p>{withLegacyName(`© ${new Date().getFullYear()} LEGACY · Archivo académico institucional`)}</p>
-            {totals.projects > 0 ? (
-              <p>
-                {totals.projects} proyectos · {totals.participants} participantes · {totals.categories} categorías
-                {totals.years ? ` · ${totals.years}` : ''}
-              </p>
-            ) : null}
+            <p>{withLegacyName(`© ${new Date().getFullYear()} LEGACY · Solución digital para instituciones educativas`)}</p>
           </div>
         </footer>
       </div>
