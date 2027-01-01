@@ -5,14 +5,9 @@ import '@/styles/header.css'
 import { LegacyMark } from '@/components/brand/LegacyMark'
 import { LegacyWordmark } from '@/components/brand/LegacyWordmark'
 import { withLegacyName } from '@/components/brand/LegacyName'
-import {
-  MobileNavDrawer,
-  usePublishHeaderHeight,
-} from '@/components/navigation/MobileNavDrawer'
+import { MobileNavDrawer, usePublishHeaderHeight } from '@/components/navigation/MobileNavDrawer'
 
-type HomeHeaderProps = {
-  onInstitutions: () => void
-}
+type HomeHeaderProps = { onInstitutions: () => void }
 
 export function HomeHeader({ onInstitutions }: HomeHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -39,28 +34,22 @@ export function HomeHeader({ onInstitutions }: HomeHeaderProps) {
         </Link>
 
         <nav className="explore-header-nav home-header-nav hidden lg:flex" aria-label="Navegación principal">
+          <Link to="/#home-propuesta" className="nav-liquid pickup inline-flex items-center text-sm font-medium">Conocer LEGACY</Link>
           <button type="button" className="nav-liquid pickup inline-flex items-center text-sm font-medium" onClick={goToInstitutions}>
-            Instituciones
+            Instituciones afiliadas
           </button>
-          <Link to="/explorar" className="nav-liquid pickup inline-flex items-center text-sm font-medium">
-            Explorar
-          </Link>
           <Link to="/admin/login" className="nav-liquid pickup inline-flex items-center gap-2 text-sm font-medium">
-            <UserRound className="h-4 w-4" aria-hidden />
-            Administración
+            <UserRound className="h-4 w-4" aria-hidden /> Administración
           </Link>
         </nav>
 
         <div className="explore-header-tools home-header-tools">
           <button type="button" className="btn btn-secondary btn-sm pickup home-header-cta" onClick={goToInstitutions}>
-            Soy una institución
+            Conocer instituciones
           </button>
           <button
-            type="button"
-            className="nav-menu-toggle"
-            aria-expanded={menuOpen}
-            aria-controls="home-mobile-nav"
-            aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
+            type="button" className="nav-menu-toggle" aria-expanded={menuOpen}
+            aria-controls="home-mobile-nav" aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
             onClick={() => setMenuOpen((open) => !open)}
           >
             {menuOpen ? <X className="h-6 w-6" aria-hidden /> : <Menu className="h-6 w-6" aria-hidden />}
@@ -68,27 +57,14 @@ export function HomeHeader({ onInstitutions }: HomeHeaderProps) {
         </div>
       </div>
 
-      <MobileNavDrawer
-        open={menuOpen}
-        onClose={() => setMenuOpen(false)}
-        id="home-mobile-nav"
-        label="Navegación principal"
-      >
+      <MobileNavDrawer open={menuOpen} onClose={() => setMenuOpen(false)} id="home-mobile-nav" label="Navegación principal">
         <p className="nav-drawer-label">{withLegacyName('LEGACY')}</p>
         <nav className="flex flex-col gap-2" aria-label="Secciones principales">
-          <button type="button" className="nav-drawer-link text-left" onClick={goToInstitutions}>
-            Instituciones
-          </button>
-          <Link to="/explorar" className="nav-drawer-link" onClick={() => setMenuOpen(false)}>
-            Explorar
-          </Link>
-          <Link to="/admin/login" className="nav-drawer-link" onClick={() => setMenuOpen(false)}>
-            Administración
-          </Link>
+          <Link to="/#home-propuesta" className="nav-drawer-link" onClick={() => setMenuOpen(false)}>Conocer LEGACY</Link>
+          <button type="button" className="nav-drawer-link text-left" onClick={goToInstitutions}>Instituciones afiliadas</button>
+          <Link to="/admin/login" className="nav-drawer-link" onClick={() => setMenuOpen(false)}>Administración</Link>
         </nav>
-        <button type="button" className="btn btn-secondary btn-md nav-drawer-admin" onClick={goToInstitutions}>
-          Soy una institución
-        </button>
+        <button type="button" className="btn btn-secondary btn-md nav-drawer-admin" onClick={goToInstitutions}>Conocer instituciones</button>
       </MobileNavDrawer>
     </header>
   )
