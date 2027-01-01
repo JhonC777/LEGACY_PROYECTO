@@ -1163,3 +1163,47 @@
     line-height: 1.2;
   }
 }
+
+
+/* Cabecera propia de la Home institucional. */
+.home-header-nav button.nav-liquid {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.home-header-nav button.nav-liquid:focus-visible {
+  outline: 2px solid var(--color-legacy-gold);
+  outline-offset: 3px;
+  border-radius: 0.5rem;
+}
+
+.home-header-cta.btn {
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+@media (max-width: 1023.98px) {
+  .home-header-cta.btn {
+    display: none !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .home-header-main {
+    gap: 0.65rem;
+    padding-inline: 0.85rem;
+  }
+
+  .home-header-main .legacy-brand {
+    gap: 0.55rem;
+  }
+
+  .home-header-main .legacy-brand-rule {
+    margin-inline: 0.1rem;
+  }
+
+  .home-header-tools {
+    flex: 0 0 auto;
+  }
+}
