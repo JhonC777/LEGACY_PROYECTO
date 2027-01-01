@@ -1,23 +1,23 @@
 import { withLegacyName } from '@/components/brand/LegacyName'
 
 const PILLARS = [
-  { key: 'preservar', num: 'I', label: 'Preservar', hint: 'Cada proyecto de grado queda resguardado con su autoría, su año y su contexto.' },
-  { key: 'organizar', num: 'II', label: 'Organizar', hint: 'Instituciones, categorías y años ordenan el archivo para que nada se pierda.' },
-  { key: 'reconocer', num: 'III', label: 'Reconocer', hint: 'El trabajo de estudiantes y docentes recibe el lugar que merece.' },
-  { key: 'exhibir', num: 'IV', label: 'Exhibir', hint: 'Un escaparate público donde la comunidad descubre lo que se crea en las aulas.' },
+  { key: 'identidad', num: 'I', label: 'Representar', hint: 'Un espacio digital que refleja la identidad, la historia y la esencia de cada institución.' },
+  { key: 'proyectar', num: 'II', label: 'Proyectar', hint: 'Actividades, proyectos y logros que permiten mostrar el trabajo de toda la comunidad educativa.' },
+  { key: 'gestionar', num: 'III', label: 'Organizar', hint: 'Contenido estructurado y herramientas para que el personal autorizado mantenga la información institucional.' },
+  { key: 'acompanar', num: 'IV', label: 'Acompañar', hint: 'Implementación, personalización, publicación, soporte y mantenimiento a cargo de Alpha Core Solutions.' },
 ] as const
 
-/** Los cuatro gestos de LEGACY. */
+/** Los cuatro pilares de la propuesta institucional de LEGACY. */
 export function HomePurpose() {
   return (
     <section className="home-purpose-v3" aria-labelledby="home-purpose-title">
       <header className="home-section-head is-center home-reveal">
         <p className="home-eyebrow">{withLegacyName('Sobre LEGACY')}</p>
         <h2 id="home-purpose-title" className="home-section-title">
-          Cuatro gestos, un mismo legado
+          Una presencia digital con propósito
         </h2>
         <p className="home-pillars-line" aria-hidden>
-          Preservar <i>·</i> Organizar <i>·</i> Reconocer <i>·</i> Exhibir
+          Representar <i>·</i> Proyectar <i>·</i> Organizar <i>·</i> Acompañar
         </p>
       </header>
       <ol className="home-pillars">
