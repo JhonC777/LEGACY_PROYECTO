@@ -1,6 +1,7 @@
 import { Compass } from 'lucide-react'
 import type { Institution } from '@/data/mockInstitutions'
 import { InstitutionCard } from './InstitutionCard'
+import { withLegacyName } from '@/components/brand/LegacyName'
 
 type InstitutionSelectorProps = {
   institutions: Institution[]
@@ -24,7 +25,7 @@ export function InstitutionSelector({
         <p className="home-eyebrow">Presencia institucional</p>
         <h2 className="home-section-title">Espacios que representan comunidades.</h2>
         <p className="home-section-sub">
-          Cada implementación de LEGACY se adapta a la identidad, la estructura y las necesidades de su institución.
+          Cada implementación de {withLegacyName('LEGACY')} se adapta a la identidad, la estructura y las necesidades de su institución.
           Un entorno digital propio para comunicar, organizar y proyectar su trabajo.
         </p>
       </header>
@@ -49,7 +50,7 @@ export function InstitutionSelector({
       <div className="home-houses-more home-reveal">
         <button type="button" className="home-text-link" onClick={onExploreAll}>
           <Compass className="home-text-link-icon" aria-hidden />
-          Explorar LEGACY
+          {withLegacyName('Explorar LEGACY')}
         </button>
       </div>
     </div>
