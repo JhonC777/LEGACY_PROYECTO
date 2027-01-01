@@ -1241,3 +1241,143 @@ button.home-house {
   .home-house,
   .home-frag { transition: none; }
 }
+
+
+/* ——— Hero comercial LEGACY 2027: jerarquía y relación empresarial ——— */
+.home-hero-main-title {
+  max-width: 15ch;
+  margin: 0;
+  font: 600 clamp(34px, 4vw, 54px)/1.08 var(--font-brand);
+  letter-spacing: 0.015em;
+  color: var(--home-white);
+  text-wrap: balance;
+}
+
+.home-hero-slogan {
+  margin-top: 14px;
+  font: italic 500 clamp(20px, 2vw, 29px)/1.25 var(--font-display);
+  color: var(--home-gold-soft);
+  text-wrap: balance;
+}
+
+.home-hero-relationship {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28px minmax(0, 0.72fr);
+  align-items: center;
+  gap: 12px;
+  width: min(100%, 570px);
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--home-line-gold);
+}
+
+.home-relationship-company,
+.home-relationship-product {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.home-relationship-label {
+  font: 600 10px/1.3 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(200 202 211 / 0.72);
+}
+
+.home-relationship-company strong {
+  font: 700 12px/1.3 var(--font-sans);
+  letter-spacing: 0.1em;
+  color: var(--home-white);
+}
+
+.home-relationship-services,
+.home-relationship-product span {
+  font: 500 11px/1.4 var(--font-sans);
+  color: var(--home-muted);
+}
+
+.home-relationship-connector {
+  display: grid;
+  place-items: center;
+  height: 32px;
+}
+
+.home-relationship-connector i {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--home-gold), rgb(214 184 120 / 0.25));
+}
+
+.home-relationship-connector i::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  right: 0;
+  width: 6px;
+  height: 6px;
+  border-top: 1px solid var(--home-gold-soft);
+  border-right: 1px solid var(--home-gold-soft);
+  transform: rotate(45deg);
+}
+
+.home-relationship-product strong {
+  font: 600 18px/1.1 var(--font-brand);
+  letter-spacing: 0.12em;
+  color: var(--home-gold-soft);
+}
+
+@media (max-width: 899px) {
+  .home-hero-main-title {
+    max-width: 18ch;
+    font-size: clamp(32px, 5.6vw, 46px);
+  }
+
+  .home-hero-relationship {
+    text-align: left;
+  }
+}
+
+@media (max-width: 560px) {
+  .home-hero-main-title {
+    max-width: 19ch;
+    font-size: clamp(29px, 8vw, 36px);
+    line-height: 1.12;
+  }
+
+  .home-hero-slogan {
+    margin-top: 10px;
+    font-size: 21px;
+  }
+
+  .home-hero-relationship {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+    width: 100%;
+    max-width: 360px;
+    margin-top: 22px;
+    text-align: center;
+  }
+
+  .home-relationship-connector {
+    height: 14px;
+    transform: rotate(90deg);
+  }
+
+  .home-relationship-company,
+  .home-relationship-product {
+    align-items: center;
+  }
+
+  .home-relationship-company strong {
+    font-size: 11px;
+  }
+
+  .home-relationship-services,
+  .home-relationship-product span {
+    font-size: 12px;
+  }
+}
