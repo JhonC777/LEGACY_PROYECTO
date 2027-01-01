@@ -1383,3 +1383,32 @@ button.home-house {
     font-size: 12px;
   }
 }
+
+
+/* Ajustes de precisión del Hero móvil: evitar que el conector se convierta
+   en una línea vertical larga y mantenerlo como transición breve entre bloques. */
+@media (max-width: 560px) {
+  .home-hero-relationship {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-relationship-connector {
+    width: 100%;
+    height: 14px;
+    transform: none;
+  }
+
+  .home-relationship-connector i {
+    width: 1px;
+    height: 14px;
+    margin-inline: auto;
+    background: linear-gradient(180deg, var(--home-gold), rgb(214 184 120 / 0.25));
+  }
+
+  .home-relationship-connector i::after {
+    top: auto;
+    right: -2px;
+    bottom: 0;
+    transform: rotate(135deg);
+  }
+}
