@@ -1938,3 +1938,19 @@ button.home-house {
     scroll-behavior: auto;
   }
 }
+
+
+.home-capabilities-seal-mark {
+  display: block;
+  width: 62%;
+  height: 62%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 12px rgb(214 184 120 / 0.2));
+}
+
+@media (max-width: 760px) {
+  .home-capabilities-seal-mark {
+    width: 64%;
+    height: 64%;
+  }
+}
