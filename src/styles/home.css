@@ -2029,3 +2029,26 @@ button.home-house {
     letter-spacing: 0.12em;
   }
 }
+
+
+/* Escritorio: fundir el recurso visual con el texto, sin una división vertical. */
+@media (min-width: 761px) {
+  .home-capabilities-editorial .home-capability-visual {
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      #000 0%,
+      #000 48%,
+      rgb(0 0 0 / 0.88) 62%,
+      rgb(0 0 0 / 0.42) 82%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      #000 0%,
+      #000 48%,
+      rgb(0 0 0 / 0.88) 62%,
+      rgb(0 0 0 / 0.42) 82%,
+      transparent 100%
+    );
+  }
+}
