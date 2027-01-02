@@ -2398,3 +2398,216 @@ button.home-house {
     border-radius: 8px 22px 8px 22px;
   }
 }
+
+
+/* ——— LEGACY Liquid Glass: capacidades y comentarios ———
+   Extiende el material real de buttons-glass.css / glass.css.
+   Conserva la composición editorial y los recursos visuales existentes.
+*/
+.home-v3 {
+  --home-glass-fill: rgb(255 255 255 / 0.045);
+  --home-glass-tint: rgb(17 19 26 / 0.58);
+  --home-glass-blur: blur(24px) saturate(185%) brightness(1.04);
+  --home-glass-edge: rgb(255 255 255 / 0.13);
+  --home-glass-specular: rgb(255 255 255 / 0.22);
+  --home-glass-shadow:
+    inset 0 0.7px 0 rgb(255 255 255 / 0.42),
+    inset 0 1px 1px rgb(255 255 255 / 0.08),
+    inset 0 -18px 28px -24px rgb(240 217 160 / 0.3),
+    0 22px 54px -30px rgb(0 0 0 / 0.9),
+    0 4px 14px rgb(0 0 0 / 0.22);
+}
+
+/* Capacidades: vidrio oscuro con profundidad; el visual original sigue visible. */
+.home-v3 .home-capabilities-editorial .home-capability-editorial {
+  isolation: isolate;
+  border: 1px solid var(--home-glass-edge);
+  background:
+    radial-gradient(95% 90% at 0% 0%, rgb(255 255 255 / 0.075), transparent 64%),
+    radial-gradient(75% 90% at 100% 100%, rgb(214 184 120 / 0.075), transparent 72%),
+    linear-gradient(145deg, rgb(255 255 255 / 0.035), transparent 42%),
+    linear-gradient(145deg, var(--home-glass-tint), rgb(8 9 12 / 0.72));
+  -webkit-backdrop-filter: var(--home-glass-blur);
+  backdrop-filter: var(--home-glass-blur);
+  box-shadow: var(--home-glass-shadow);
+  transition:
+    transform 550ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 450ms ease,
+    box-shadow 450ms ease,
+    background 450ms ease;
+}
+
+.home-v3 .home-capabilities-editorial .home-capability-editorial::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(128deg, rgb(255 255 255 / 0.13) 0%, transparent 22%, transparent 68%, rgb(240 217 160 / 0.055) 100%),
+    url('/celestial/stardust-fine.svg') repeat;
+  background-size: auto, 210px;
+  opacity: 0.22;
+  mix-blend-mode: screen;
+}
+
+.home-v3 .home-capabilities-editorial .home-capability-editorial::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 1px solid transparent;
+  border-radius: inherit;
+  background: linear-gradient(145deg, rgb(255 255 255 / 0.22), transparent 34%, transparent 72%, rgb(214 184 120 / 0.16)) border-box;
+  -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+.home-v3 .home-capabilities-editorial .home-capability-visual {
+  z-index: 0;
+  filter: saturate(0.82);
+}
+
+.home-v3 .home-capabilities-editorial .home-capability-content {
+  z-index: 3;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home-v3 .home-capabilities-editorial .home-capability-editorial:hover {
+    transform: translateY(-4px);
+    border-color: rgb(240 217 160 / 0.28);
+    box-shadow:
+      inset 0 0.8px 0 rgb(255 255 255 / 0.55),
+      inset 0 -18px 28px -24px rgb(240 217 160 / 0.38),
+      0 28px 64px -30px rgb(0 0 0 / 0.95),
+      0 0 0 1px rgb(214 184 120 / 0.07);
+  }
+}
+
+/* Comentarios: un único panel de cristal, no una tarjeta de plantilla. */
+.home-v3 .home-testimonial-shell {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 26px;
+  background:
+    radial-gradient(70% 100% at 0% 0%, rgb(255 255 255 / 0.105), transparent 68%),
+    radial-gradient(70% 80% at 100% 100%, rgb(214 184 120 / 0.095), transparent 72%),
+    linear-gradient(145deg, rgb(255 255 255 / 0.045), transparent 48%),
+    linear-gradient(150deg, rgb(20 22 29 / 0.72), rgb(8 9 12 / 0.78));
+  -webkit-backdrop-filter: blur(30px) saturate(190%) brightness(1.05);
+  backdrop-filter: blur(30px) saturate(190%) brightness(1.05);
+  box-shadow:
+    inset 0 0.7px 0 rgb(255 255 255 / 0.48),
+    inset 0 1px 1px rgb(255 255 255 / 0.08),
+    inset 0 -22px 34px -28px rgb(240 217 160 / 0.34),
+    0 30px 76px -38px rgb(0 0 0 / 0.95),
+    0 4px 16px rgb(0 0 0 / 0.28);
+}
+
+.home-v3 .home-testimonial-shell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(125deg, rgb(255 255 255 / 0.14), transparent 24%, transparent 72%, rgb(240 217 160 / 0.06)),
+    url('/celestial/stardust-fine.svg') repeat;
+  background-size: auto, 230px;
+  opacity: 0.18;
+  mix-blend-mode: screen;
+}
+
+.home-v3 .home-testimonial-shell > * {
+  position: relative;
+  z-index: 1;
+}
+
+.home-v3 .home-testimonial-shell .home-testimonial-topline {
+  border-bottom-color: rgb(255 255 255 / 0.11);
+}
+
+.home-v3 .home-testimonial-shell .home-testimonial-controls {
+  border-top-color: rgb(255 255 255 / 0.11);
+}
+
+.home-v3 .home-testimonial-shell .home-testimonial-avatar {
+  border-color: rgb(255 255 255 / 0.22);
+  background:
+    radial-gradient(circle at 30% 22%, rgb(255 255 255 / 0.24), transparent 42%),
+    linear-gradient(145deg, rgb(214 184 120 / 0.22), rgb(17 19 26 / 0.82));
+  box-shadow:
+    inset 0 0.7px 0 rgb(255 255 255 / 0.35),
+    0 8px 22px rgb(0 0 0 / 0.25);
+}
+
+.home-v3 .home-testimonial-actions button,
+.home-v3 .home-testimonial-progress button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.home-v3 .home-testimonial-actions button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.11), transparent 55%),
+    rgb(255 255 255 / 0.035);
+  color: var(--home-white);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  box-shadow:
+    inset 0 0.7px 0 rgb(255 255 255 / 0.42),
+    0 8px 20px -12px rgb(0 0 0 / 0.8);
+  transition: transform 250ms ease, border-color 250ms ease, background 250ms ease;
+}
+
+.home-v3 .home-testimonial-actions button:hover {
+  border-color: rgb(240 217 160 / 0.42);
+  background: rgb(214 184 120 / 0.12);
+  transform: translateY(-1px);
+}
+
+.home-v3 .home-testimonial-progress button {
+  background: rgb(255 255 255 / 0.2);
+}
+
+.home-v3 .home-testimonial-progress button[aria-current='true'] {
+  background: linear-gradient(90deg, #d6b878, #f0d9a0);
+  box-shadow: 0 0 12px rgb(214 184 120 / 0.25);
+}
+
+@media (max-width: 560px) {
+  .home-v3 .home-testimonial-shell {
+    border-radius: 20px;
+    padding: 22px 18px;
+  }
+
+  .home-v3 .home-testimonial-topline {
+    gap: 10px;
+    font-size: 9px;
+    letter-spacing: 0.11em;
+  }
+
+  .home-v3 .home-testimonial-card blockquote {
+    font-size: clamp(20px, 5.2vw, 24px);
+    line-height: 1.38;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .home-v3 .home-capabilities-editorial .home-capability-editorial,
+  .home-v3 .home-testimonial-shell {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: #11131a;
+  }
+}
