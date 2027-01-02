@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { ArrowLeft, ArrowRight, Archive, Building2, Check, Compass, FolderKanban, History, Layers3, Search, Settings2, UploadCloud } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { withLegacyName } from '@/components/brand/LegacyName'
+import { TestimonialParticleMark } from '@/components/entry/TestimonialParticleMark'
 
 const DIFFERENTIATORS = [
   { Icon: Building2, title: 'Un espacio para cada institución', text: 'Cada institución cuenta con una portada propia para presentar su identidad y dar contexto a los proyectos de su comunidad.' },
@@ -87,15 +88,20 @@ function HomeTestimonials() {
               <span>TESTIMONIO DE DEMOSTRACIÓN</span>
               <span className="home-testimonial-count">{String(activeIndex + 1).padStart(2, '0')} / 03</span>
             </div>
-            <div className="home-testimonial-slide" key={activeIndex} aria-live="polite" aria-atomic="true">
-              <div className="home-testimonial-person">
-                <div className="home-testimonial-avatar" aria-hidden="true">{active.initial}</div>
-                <div>
-                  <strong>{active.role}</strong>
-                  <span>Ejemplo conceptual · No es una opinión real</span>
-                </div>
+            <div className="home-testimonial-layout">
+              <div className="home-testimonial-mark" key={activeIndex}>
+                <TestimonialParticleMark index={activeIndex} />
               </div>
-              <blockquote>“{active.quote}”</blockquote>
+              <div className="home-testimonial-slide" key={activeIndex} aria-live="polite" aria-atomic="true">
+                <div className="home-testimonial-person">
+                  <div className="home-testimonial-avatar" aria-hidden="true">{active.initial}</div>
+                  <div>
+                    <strong>{active.role}</strong>
+                    <span>Ejemplo conceptual · No es una opinión real</span>
+                  </div>
+                </div>
+                <blockquote>“{active.quote}”</blockquote>
+              </div>
             </div>
             <div className="home-testimonial-controls">
               <p>El siguiente comentario aparece automáticamente cada 5 segundos.</p>
