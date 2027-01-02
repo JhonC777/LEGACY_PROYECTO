@@ -20,8 +20,12 @@ const smoother = (x: number) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * x * (x * (x *
 
 /* Paleta Legacy: marfil para bordes nítidos, oro para el cuerpo, oro tenue de apoyo. */
 const CLASS_COLORS = ['214,184,120', '240,217,160', '247,245,239'] // clase 0 · 1 · 2 (borde)
-const CLASS_RADIUS = [1.3, 1.7, 2.0]
-const TWINKLE = [0.55, 0.8, 1] // multiplicadores de alfa por nivel de centelleo
+/* Legibilidad 100 %: puntos finos y muy densos (paso menor que el diámetro) que
+   forman trazos continuos sin fundir letras ni cerrar los contraformas.
+   El centelleo es casi imperceptible y nunca apaga la letra. */
+const CLASS_RADIUS = [1.12, 1.28, 1.42]
+const TWINKLE = [0.92, 0.97, 1] // multiplicadores de alfa por nivel de centelleo
+const CLASS_ALPHA = [0.85, 1, 1]
 
 type Targets = { pts: Float32Array; count: number }
 
@@ -57,7 +61,6 @@ function sampleQuote(
   minPx: number,
   want: number,
   coarse: boolean,
-  rand: () => number,
 ): Targets {
   const scratch = document.createElement('canvas')
   scratch.width = Math.max(2, Math.round(W))
@@ -97,8 +100,9 @@ function sampleQuote(
     const pts: number[] = []
     for (let y = step / 2; y < ih; y += step) {
       for (let x = step / 2; x < iw; x += step) {
-        const jx = x + (rand() - 0.5) * step * 0.35
-        const jy = y + (rand() - 0.5) * step * 0.35
+        /* Sin jitter: cada punto queda sobre su píxel de letra real (trazo fiel). */
+        const jx = x
+        const jy = y
         const a = alphaAt(Math.round(jx), Math.round(jy))
         if (a < 100) continue
         const edge =
@@ -112,11 +116,12 @@ function sampleQuote(
     return pts
   }
 
-  let step = coarse ? 3 : 2.4
+  /* Paso fino (< diámetro del punto): trazos continuos sin huecos ni fusión. */
+  let step = coarse ? 1.9 : 1.8
   let pts = collect(step)
   const count = pts.length / 3
   if (count > 0) {
-    const adjusted = Math.max(1.5, Math.min(6, step * Math.sqrt(count / want)))
+    const adjusted = Math.max(1.3, Math.min(6, step * Math.sqrt(count / want)))
     if (Math.abs(adjusted - step) > 0.15) pts = collect(adjusted)
   }
   const out = Float32Array.from(pts)
@@ -163,6 +168,11 @@ export class TestimonialTextParticles {
   /* Nivel de centelleo cacheado por cuadro (evita Math.sin por partícula en render). */
   private twLevel = new Uint8Array(0)
   private twFrame = -1
+  /* En lectura (hold) la letra ya no se mueve: se reutiliza el último fotograma
+     dibujado en vez de limpiar y repintar 3200 puntos por cuadro. En móviles de
+     gama baja esto libera presupuesto sin cambiar ni un píxel de la letra. */
+  private holdFrameDrawn = false
+  private holdPhaseKey = ''
 
   constructor(
     canvas: HTMLCanvasElement,
@@ -178,7 +188,8 @@ export class TestimonialTextParticles {
     this.weight = opts.weight ?? 400
     this.maxPx = opts.maxPx ?? 30
     this.minPx = opts.minPx ?? 17
-    this.N = this.coarse ? 1500 : 2800
+    /* Densidad muy alta: trazos continuos de puntos finos (legibilidad al 100 %). */
+    this.N = this.coarse ? 3200 : 3400
     this.alloc(this.N)
   }
 
@@ -227,7 +238,7 @@ export class TestimonialTextParticles {
 
   private assign(quote: string, mode: 'gather' | 'morph' | 'hold', keepPhase: boolean) {
     const { W, H, N } = this
-    const targets = sampleQuote(quote, W, H, this.family, this.weight, this.maxPx, this.minPx, Math.round(N * 1.1), this.coarse, this.rand)
+    const targets = sampleQuote(quote, W, H, this.family, this.weight, this.maxPx, this.minPx, Math.round(N * 1.1), this.coarse)
     if (!targets.count) return
     const r = this.rand
     const cx = W / 2
@@ -269,8 +280,8 @@ export class TestimonialTextParticles {
       } else {
         // Partículas de apoyo: orbitan junto a una letra muestreada al azar.
         const id = (r() * TC) | 0
-        gx = P[id * 3] + (r() - 0.5) * 5
-        gy = P[id * 3 + 1] + (r() - 0.5) * 4
+        gx = P[id * 3] + (r() - 0.5) * 1.6
+        gy = P[id * 3 + 1] + (r() - 0.5) * 1.6
         gc = 0
       }
       this.tx[p] = gx
@@ -353,8 +364,9 @@ export class TestimonialTextParticles {
       else if (phase === 'gather') w = smoother((this.t - this.delay[i]) * ramp)
       else w = smoother((this.t - this.delay[i] * 0.6) * ramp)
 
-      const gx = this.tx[i] + Math.sin(t * 0.9 + this.ph[i]) * 0.35
-      const gy = this.ty[i] + Math.cos(t * 0.8 + this.ph[i] * 1.7) * 0.35
+      /* En lectura el objetivo queda fijo (sin temblor): la letra se lee al 100 %. */
+      const gx = phase === 'hold' ? this.tx[i] : this.tx[i] + Math.sin(t * 0.9 + this.ph[i]) * 0.35
+      const gy = phase === 'hold' ? this.ty[i] : this.ty[i] + Math.cos(t * 0.8 + this.ph[i] * 1.7) * 0.35
       let vx = this.vx[i]
       let vy = this.vy[i]
       const kk = KS * Math.max(w, 0.04)
@@ -377,6 +389,10 @@ export class TestimonialTextParticles {
 
   private render() {
     const { ctx, W, H, dpr, N } = this
+    /* Lectura estable: fotograma ya dibujado y letra fija → no repintar.
+       La clave incluye fase/tiempo/ciclo para que reunión y morph sí redibujen. */
+    const key = `${this.phase}|${this.quote}|${Math.round(this.time * 2)}|${W}x${H}|${N}`
+    if (this.phase === 'hold' && this.holdFrameDrawn && this.holdPhaseKey === key) return
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     ctx.clearRect(0, 0, W, H)
     const t = this.time
@@ -397,7 +413,7 @@ export class TestimonialTextParticles {
     for (let cls = 0; cls < 3; cls++) {
       const radius = CLASS_RADIUS[cls] * scale
       for (let lv = 0; lv < 3; lv++) {
-        const alpha = (cls === 2 ? 0.95 : cls === 1 ? 0.85 : 0.5) * TWINKLE[lv]
+        const alpha = CLASS_ALPHA[cls] * TWINKLE[lv]
         ctx.fillStyle = `rgba(${CLASS_COLORS[cls]},${alpha.toFixed(3)})`
         ctx.beginPath()
         let any = false
@@ -412,6 +428,12 @@ export class TestimonialTextParticles {
         }
         if (any) ctx.fill()
       }
+    }
+    if (this.phase === 'hold') {
+      this.holdFrameDrawn = true
+      this.holdPhaseKey = key
+    } else {
+      this.holdFrameDrawn = false
     }
   }
 }

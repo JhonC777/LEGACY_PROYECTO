@@ -2286,7 +2286,7 @@ button.home-house {
 /* Partículas tipográficas: el comentario completo lo dibujan las partículas. */
 .home-testimonial-stage { position: relative; width: 100%; height: clamp(190px, 30vw, 260px); margin-top: 18px; overflow: hidden; }
 .home-testimonial-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-@media (max-width: 560px) { .home-testimonial-stage { height: 215px; } }
+@media (max-width: 560px) { .home-testimonial-stage { height: 270px; } }
 .home-testimonial-controls { display: flex; justify-content: space-between; gap: 20px; align-items: center; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--home-line); }
 .home-testimonial-controls p { max-width: 55ch; color: var(--home-muted); font-size: 11px; line-height: 1.5; }
 .home-testimonial-actions { display: flex; gap: 8px; }

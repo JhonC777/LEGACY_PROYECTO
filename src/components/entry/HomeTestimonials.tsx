@@ -85,16 +85,17 @@ export function HomeTestimonials() {
     const stage = stageRef.current
     if (!canvas || !stage || reducedMotion) return
 
-    const brand = getComputedStyle(document.documentElement).getPropertyValue('--font-brand').trim()
-    const fallback = getComputedStyle(stage).getPropertyValue('--font-brand').trim()
+    /* Serif sólida en negrita (no la decorativa): trazos anchos y regulares que
+       las partículas reproducen con fidelidad total en cualquier pantalla. */
+    const family = 'Georgia, "Times New Roman", Times, serif'
     const coarse = window.matchMedia('(pointer: coarse)').matches
     const engine = new TestimonialTextParticles(canvas, {
       coarse,
       seed: 2027,
-      family: brand || fallback || 'Georgia, "Times New Roman", serif',
-      weight: 400,
-      maxPx: coarse ? 26 : 32,
-      minPx: 16,
+      family,
+      weight: 700,
+      maxPx: coarse ? 30 : 34,
+      minPx: 20,
     })
     engineRef.current = engine
 
