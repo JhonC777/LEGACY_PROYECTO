@@ -4174,3 +4174,31 @@ button.home-house {
     height: 132px;
   }
 }
+
+
+/* Testimonio tipográfico: las partículas forman el comentario completo. */
+.home-v3 .home-testimonial-banner .home-testimonial-layout {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  padding: 24px 0 18px;
+}
+.home-v3 .home-testimonial-particle-text {
+  display: block;
+  width: 100%;
+  height: clamp(220px, 25vw, 300px);
+  overflow: visible;
+}
+@media (max-width: 760px) {
+  .home-v3 .home-testimonial-banner .home-testimonial-layout {
+    padding: 18px 0 12px;
+  }
+  .home-v3 .home-testimonial-particle-text {
+    height: 260px;
+  }
+}
+@media (max-width: 390px) {
+  .home-v3 .home-testimonial-particle-text {
+    height: 300px;
+  }
+}
