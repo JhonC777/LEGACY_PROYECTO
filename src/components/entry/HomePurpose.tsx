@@ -1,5 +1,6 @@
 import { Building2, Layers3, Network, UsersRound } from 'lucide-react'
 import { withLegacyName } from '@/components/brand/LegacyName'
+import '@/styles/home-capabilities-fix.css'
 
 const CAPABILITIES = [
   {
@@ -72,9 +73,6 @@ export function HomePurpose() {
               </div>
             </article>
           ))}
-        </div>
-        <div className="home-capabilities-seal" role="img" aria-label="Emblema LEGACY">
-          <img className="home-capabilities-seal-mark" src="/legacy-emblem.png" alt="" />
         </div>
       </div>
     </section>
