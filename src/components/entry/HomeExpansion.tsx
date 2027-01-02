@@ -1,4 +1,5 @@
-import { ArrowRight, Archive, Building2, Check, Compass, FolderKanban, History, Layers3, Search, Settings2, UploadCloud } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { ArrowLeft, ArrowRight, Archive, Building2, Check, Compass, FolderKanban, History, Layers3, Search, Settings2, UploadCloud } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { withLegacyName } from '@/components/brand/LegacyName'
 
@@ -8,6 +9,24 @@ const DIFFERENTIATORS = [
   { Icon: Search, title: 'Exploración con criterios claros', text: 'El catálogo permite descubrir contenidos por institución, año, área, categoría, etiquetas, colecciones y tipo de recurso.' },
   { Icon: Layers3, title: 'Una experiencia conectada', text: 'Portadas institucionales, proyectos destacados, colecciones y fichas de proyecto forman parte de un mismo entorno.' },
 ]
+
+const DEMO_TESTIMONIALS = [
+  {
+    role: 'Perspectiva de rectoría',
+    initial: 'R',
+    quote: 'Es importante contar con un espacio que presente la identidad de la institución y permita conservar el trabajo que construye su comunidad.',
+  },
+  {
+    role: 'Perspectiva docente',
+    initial: 'D',
+    quote: 'Organizar los proyectos en un mismo lugar facilita compartir procesos, reconocer la autoría y volver a consultar lo que se ha desarrollado.',
+  },
+  {
+    role: 'Perspectiva estudiantil',
+    initial: 'E',
+    quote: 'Poder explorar proyectos de otros cursos ayuda a conocer las ideas y el trabajo que hacen parte de la vida de la institución.',
+  },
+] as const
 
 const WORKFLOW = [
   { number: '01', title: 'La institución tiene su espacio', text: 'Su portada presenta la identidad institucional y sirve como punto de entrada a su archivo académico.' },
@@ -28,6 +47,81 @@ const ADVANTAGES = [
   'Herramientas de búsqueda y filtros para encontrar contenidos.',
   'Un entorno administrativo para mantener actualizado el espacio.',
 ]
+
+
+function HomeTestimonials() {
+  const [activeIndex, setActiveIndex] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const active = DEMO_TESTIMONIALS[activeIndex]
+
+  useEffect(() => {
+    if (paused) return
+    const timer = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % DEMO_TESTIMONIALS.length)
+    }, 5000)
+    return () => window.clearInterval(timer)
+  }, [paused])
+
+  const showNext = () => setActiveIndex((current) => (current + 1) % DEMO_TESTIMONIALS.length)
+  const showPrevious = () => setActiveIndex((current) => (current - 1 + DEMO_TESTIMONIALS.length) % DEMO_TESTIMONIALS.length)
+
+  return (
+    <section className="home-expansion home-testimonials" aria-labelledby="home-testimonials-title">
+      <div className="home-container">
+        <header className="home-expansion-heading home-reveal">
+          <p className="home-eyebrow">Perspectivas de la comunidad</p>
+          <h2 id="home-testimonials-title" className="home-section-title">Una idea de lo que LEGACY puede representar.</h2>
+          <p className="home-section-sub">Una mirada desde distintos roles de una comunidad educativa.</p>
+        </header>
+        <div
+          className="home-testimonial-banner"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocus={() => setPaused(true)}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false)
+          }}
+        >
+          <div className="home-testimonial-shell">
+            <div className="home-testimonial-topline">
+              <span>TESTIMONIO DE DEMOSTRACIÓN</span>
+              <span className="home-testimonial-count">{String(activeIndex + 1).padStart(2, '0')} / 03</span>
+            </div>
+            <div className="home-testimonial-slide" key={activeIndex} aria-live="polite" aria-atomic="true">
+              <div className="home-testimonial-person">
+                <div className="home-testimonial-avatar" aria-hidden="true">{active.initial}</div>
+                <div>
+                  <strong>{active.role}</strong>
+                  <span>Ejemplo conceptual · No es una opinión real</span>
+                </div>
+              </div>
+              <blockquote>“{active.quote}”</blockquote>
+            </div>
+            <div className="home-testimonial-controls">
+              <p>El siguiente comentario aparece automáticamente cada 5 segundos.</p>
+              <div className="home-testimonial-actions" aria-label="Controles de testimonios">
+                <button type="button" onClick={showPrevious} aria-label="Comentario anterior"><ArrowLeft aria-hidden /></button>
+                <button type="button" onClick={showNext} aria-label="Siguiente comentario"><ArrowRight aria-hidden /></button>
+              </div>
+            </div>
+            <div className="home-testimonial-progress" role="group" aria-label="Seleccionar comentario">
+              {DEMO_TESTIMONIALS.map((item, index) => (
+                <button
+                  type="button"
+                  key={item.initial}
+                  aria-label={`Mostrar comentario ${index + 1}`}
+                  aria-current={activeIndex === index ? 'true' : undefined}
+                  onClick={() => setActiveIndex(index)}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+        <p className="home-testimonials-disclaimer">Contenido ilustrativo. Se reemplazará por testimonios auténticos únicamente cuando existan opiniones autorizadas.</p>
+      </div>
+    </section>
+  )
+}
 
 type HomeExpansionProps = { onInstitutions: () => void }
 
@@ -132,52 +226,7 @@ export function HomeExpansion({ onInstitutions }: HomeExpansionProps) {
         </div>
       </section>
 
-      <section className="home-expansion home-testimonials" aria-labelledby="home-testimonials-title">
-        <div className="home-container">
-          <header className="home-expansion-heading home-reveal">
-            <p className="home-eyebrow">Perspectivas de la comunidad</p>
-            <h2 id="home-testimonials-title" className="home-section-title">Una idea de lo que LEGACY puede representar.</h2>
-            <p className="home-section-sub">Estos textos son ejemplos conceptuales para mostrar cómo podría sentirse la experiencia desde distintos roles de una comunidad educativa.</p>
-          </header>
-          <div className="home-testimonials-grid">
-            <article className="home-testimonial-shell home-testimonial-card home-reveal">
-              <div className="home-testimonial-topline">
-                <span>TESTIMONIO DE DEMOSTRACIÓN</span>
-                <span className="home-testimonial-count">01 / 03</span>
-              </div>
-              <div className="home-testimonial-person">
-                <div className="home-testimonial-avatar" aria-hidden="true">R</div>
-                <div><strong>Perspectiva de rectoría</strong><span>Ejemplo conceptual · No es una opinión real</span></div>
-              </div>
-              <blockquote>“Es importante contar con un espacio que presente la identidad de la institución y permita conservar el trabajo que construye su comunidad.”</blockquote>
-            </article>
-            <article className="home-testimonial-shell home-testimonial-card home-reveal">
-              <div className="home-testimonial-topline">
-                <span>TESTIMONIO DE DEMOSTRACIÓN</span>
-                <span className="home-testimonial-count">02 / 03</span>
-              </div>
-              <div className="home-testimonial-person">
-                <div className="home-testimonial-avatar" aria-hidden="true">D</div>
-                <div><strong>Perspectiva docente</strong><span>Ejemplo conceptual · No es una opinión real</span></div>
-              </div>
-              <blockquote>“Organizar los proyectos en un mismo lugar facilita compartir procesos, reconocer la autoría y volver a consultar lo que se ha desarrollado.”</blockquote>
-            </article>
-            <article className="home-testimonial-shell home-testimonial-card home-reveal">
-              <div className="home-testimonial-topline">
-                <span>TESTIMONIO DE DEMOSTRACIÓN</span>
-                <span className="home-testimonial-count">03 / 03</span>
-              </div>
-              <div className="home-testimonial-person">
-                <div className="home-testimonial-avatar" aria-hidden="true">E</div>
-                <div><strong>Perspectiva estudiantil</strong><span>Ejemplo conceptual · No es una opinión real</span></div>
-              </div>
-              <blockquote>“Poder explorar proyectos de otros cursos ayuda a conocer las ideas y el trabajo que hacen parte de la vida de la institución.”</blockquote>
-            </article>
-          </div>
-          <p className="home-testimonials-disclaimer">Contenido ilustrativo. Se reemplazará por testimonios auténticos únicamente cuando existan opiniones autorizadas.</p>
-        </div>
-      </section>
-
+      <HomeTestimonials />
       <section className="home-expansion home-expansion-company" aria-labelledby="home-company-title">
         <div className="home-container">
           <div className="home-company-panel home-reveal">
