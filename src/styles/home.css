@@ -99,6 +99,13 @@
     0 16px 36px -16px rgb(214 184 120 / 0.7);
 }
 
+/* Wordmark Ballet con contraste suficiente sobre el CTA dorado. */
+.home-btn.is-gold .legacy-name { color: #0b0b0d; font-size: 1.38em; }
+.home-btn.is-gold .legacy-name-script {
+  background-image: linear-gradient(100deg, #0b0b0d 0%, #2a2113 50%, #0b0b0d 100%);
+  -webkit-text-stroke: 0.012em #0b0b0d;
+}
+
 /* destello que cruza el botón al pasar el cursor */
 .home-btn.is-gold::after {
   content: '';
@@ -1956,6 +1963,25 @@ button.home-house {
 }
 
 
+/* Escritorio · composición editorial 2 × 2 con calle central para el sello. */
+@media (min-width: 761px) {
+  .home-capabilities-editorial .home-capabilities-grid {
+    display: grid; width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto; gap: clamp(56px, 7vw, 104px);
+  }
+  .home-capabilities-editorial .home-capability-editorial,
+  .home-capabilities-editorial .home-capability-editorial.is-identity,
+  .home-capabilities-editorial .home-capability-editorial.is-community,
+  .home-capabilities-editorial .home-capability-editorial.is-management,
+  .home-capabilities-editorial .home-capability-editorial.is-partnership {
+    display: flex; grid-column: auto !important; grid-row: auto !important;
+    width: 100%; min-width: 0; min-height: clamp(230px, 20vw, 252px);
+    flex-direction: row; align-items: stretch; justify-content: flex-start;
+    gap: 0; padding: 0;
+  }
+}
+
 /* Corrección de composición móvil: anula los spans heredados del mosaico anterior. */
 @media (max-width: 760px) {
   .home-capabilities-editorial .home-capabilities-stage {
@@ -1978,10 +2004,13 @@ button.home-house {
   .home-capabilities-editorial .home-capability-editorial.is-partnership {
     grid-column: 1 / -1 !important;
     grid-row: auto !important;
+    display: flex;
     width: 100%;
     min-width: 0;
     min-height: 206px;
     flex-direction: row;
+    align-items: stretch;
+    gap: 0;
   }
 
   .home-capabilities-editorial .home-capability-visual {
@@ -2102,7 +2131,8 @@ button.home-house {
 .home-expansion-heading .home-section-title,
 .home-company-copy .home-section-title,
 .home-contact-panel .home-section-title {
-  max-width: 18ch; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.08;
+  max-width: min(18ch, 100%); font-size: clamp(28px, 3.2vw, 46px); line-height: 1.08;
+  overflow-wrap: normal; hyphens: none;
 }
 .home-company-copy .home-section-title {
   max-width: 22ch;
@@ -2149,7 +2179,7 @@ button.home-house {
   box-shadow: 0 0 0 32px rgb(214 184 120 / .025), 0 0 0 72px rgb(214 184 120 / .02);
   pointer-events: none;
 }
-.home-company-copy, .home-company-signature { position: relative; z-index: 1; }
+.home-company-copy, .home-company-signature { position: relative; z-index: 1; min-width: 0; }
 .home-company-name { margin: 0 0 22px; font: 600 11px/1.4 var(--font-sans); letter-spacing: .22em; color: var(--home-gold); }
 .home-company-copy .home-section-sub { max-width: 620px; margin-top: 18px; }
 .home-company-signature { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; padding-bottom: 8px; text-align: right; }
@@ -2173,6 +2203,7 @@ button.home-house {
 @media (max-width: 480px) {
   .home-expansion-heading .home-section-title, .home-company-copy .home-section-title,
   .home-contact-panel .home-section-title { font-size: 32px; }
+  .home-company-copy .home-section-title { font-size: clamp(21px, 6.6vw, 29px); }
   .home-company-panel { padding: 26px 20px; border-radius: 18px; }
   .home-process-aside { padding: 22px; }
   .home-contact-panel { padding-inline: 8px; }
@@ -3007,6 +3038,12 @@ button.home-house {
     transform: none !important;
     transition: none !important;
   }
+}
+
+/* Dola · el círculo decorativo del panel de empresa vuelve a salir del flujo. */
+.home-v3 .home-company-panel > .home-company-orbit { position: absolute; z-index: 0; }
+@media (min-width: 761px) {
+  .home-v3 .home-company-panel { grid-template-columns: minmax(0, 1fr) minmax(190px, 0.34fr); }
 }
 
 /* Fase 1 · panel de empresa: el orbit decorativo no debe ocupar una columna del grid.
