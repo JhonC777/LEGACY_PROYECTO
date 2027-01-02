@@ -100,7 +100,9 @@ export function HomeTestimonials() {
 
     const resize = () => {
       const rect = stage.getBoundingClientRect()
-      const dpr = Math.min(2, window.devicePixelRatio || 1)
+      /* DPR máximo 1.5 en táctil: reduce el área de píxeles del canvas (costo fijo
+         de clearRect/fill en gama baja) sin perder nitidez visible de las partículas. */
+      const dpr = Math.min(coarse ? 1.5 : 2, window.devicePixelRatio || 1)
       engine.resize(Math.round(rect.width), Math.round(rect.height), dpr)
     }
     resize()

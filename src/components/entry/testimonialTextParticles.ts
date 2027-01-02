@@ -160,6 +160,9 @@ export class TestimonialTextParticles {
   private delay = new Float32Array(0)
   private ph = new Float32Array(0)
   private tw = new Float32Array(0)
+  /* Nivel de centelleo cacheado por cuadro (evita Math.sin por partícula en render). */
+  private twLevel = new Uint8Array(0)
+  private twFrame = -1
 
   constructor(
     canvas: HTMLCanvasElement,
@@ -191,6 +194,9 @@ export class TestimonialTextParticles {
     const oldCls = this.cls
     this.cls = new Uint8Array(n)
     this.cls.set(oldCls.subarray(0, Math.min(oldCls.length, n)))
+    const oldTwLevel = this.twLevel
+    this.twLevel = new Uint8Array(n)
+    this.twLevel.set(oldTwLevel.subarray(0, Math.min(oldTwLevel.length, n)))
     const r = this.rand
     for (let i = 0; i < n; i++) {
       if (!this.ph[i] && !this.tw[i]) {
@@ -376,6 +382,17 @@ export class TestimonialTextParticles {
     const t = this.time
     const scale = this.coarse ? 0.92 : 1
 
+    /* Centelleo: se calcula una sola vez por cuadro (9 Math.sin por cuadro, no por partícula). */
+    const frame = Math.floor(t * 24)
+    if (frame !== this.twFrame) {
+      this.twFrame = frame
+      const tt = frame / 24
+      for (let i = 0; i < N; i++) {
+        const tw = 0.5 + 0.5 * Math.sin(tt * this.tw[i] + this.ph[i])
+        this.twLevel[i] = tw > 0.72 ? 2 : tw > 0.38 ? 1 : 0
+      }
+    }
+
     // Lotes por clase × nivel de centelleo: pocos rellenos por cuadro.
     for (let cls = 0; cls < 3; cls++) {
       const radius = CLASS_RADIUS[cls] * scale
@@ -386,9 +403,7 @@ export class TestimonialTextParticles {
         let any = false
         for (let i = 0; i < N; i++) {
           if (this.cls[i] !== cls) continue
-          const tw = 0.5 + 0.5 * Math.sin(t * this.tw[i] + this.ph[i])
-          const level = tw > 0.72 ? 2 : tw > 0.38 ? 1 : 0
-          if (level !== lv) continue
+          if (this.twLevel[i] !== lv) continue
           const x = this.x[i]
           const y = this.y[i]
           ctx.moveTo(x + radius, y)
