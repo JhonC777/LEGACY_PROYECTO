@@ -4109,3 +4109,68 @@ button.home-house {
   .home-v3 .home-testimonial-slide { animation: none; }
   .home-v3 .home-testimonial-banner .home-testimonial-progress button { transition: none; }
 }
+
+
+/* Banner de testimonios: símbolos construidos con el mismo enjambre del Hero. */
+.home-v3 .home-testimonial-layout {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.72fr) minmax(0, 2fr);
+  align-items: center;
+  gap: clamp(18px, 3vw, 38px);
+  min-height: 205px;
+  padding-block: 18px 12px;
+}
+.home-v3 .home-testimonial-mark {
+  display: grid;
+  min-width: 0;
+  min-height: 190px;
+  place-items: center;
+  overflow: hidden;
+}
+.home-v3 .home-testimonial-particle-mark {
+  display: block;
+  width: min(100%, 210px);
+  height: 190px;
+  overflow: visible;
+}
+.home-v3 .home-testimonial-layout .home-testimonial-slide {
+  min-width: 0;
+  animation: home-testimonial-slide-in 620ms cubic-bezier(.2,.75,.25,1) both;
+}
+.home-v3 .home-testimonial-layout blockquote {
+  min-height: 0;
+  margin: 24px 0 12px;
+}
+@media (max-width: 620px) {
+  .home-v3 .home-testimonial-layout {
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 12px;
+    min-height: 0;
+    padding-block: 12px 18px;
+  }
+  .home-v3 .home-testimonial-mark {
+    min-height: 145px;
+  }
+  .home-v3 .home-testimonial-particle-mark {
+    width: 112px;
+    height: 145px;
+  }
+  .home-v3 .home-testimonial-layout .home-testimonial-person {
+    margin-top: 10px;
+  }
+  .home-v3 .home-testimonial-layout blockquote {
+    margin: 16px 0 8px;
+    font-size: clamp(16px, 4.3vw, 20px);
+    line-height: 1.45;
+  }
+}
+@media (max-width: 360px) {
+  .home-v3 .home-testimonial-layout {
+    grid-template-columns: 82px minmax(0, 1fr);
+    gap: 8px;
+  }
+  .home-v3 .home-testimonial-particle-mark {
+    width: 90px;
+    height: 132px;
+  }
+}
