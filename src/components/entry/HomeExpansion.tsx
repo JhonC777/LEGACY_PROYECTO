@@ -1,4 +1,4 @@
-import { ArrowRight, Archive, Building2, Check, Compass, FileImage, FolderKanban, History, Layers3, Search, Settings2, ShieldCheck, UploadCloud, UsersRound } from 'lucide-react'
+import { ArrowRight, Archive, Building2, Check, Compass, FolderKanban, History, Layers3, Search, Settings2, UploadCloud } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { withLegacyName } from '@/components/brand/LegacyName'
 
