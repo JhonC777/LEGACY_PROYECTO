@@ -1,47 +1,47 @@
-import { Building2, Layers3, Network, UsersRound } from 'lucide-react'
+import { Archive, Building2, Network, Search } from 'lucide-react'
 import { withLegacyName } from '@/components/brand/LegacyName'
 import '@/styles/home-capabilities-fix.css'
 
 const CAPABILITIES = [
   {
     key: 'identity',
-    eyebrow: 'Identidad institucional',
-    title: 'Una presencia que representa.',
-    description: 'La esencia, la historia y la identidad de cada institución toman forma en un espacio digital propio.',
+    eyebrow: 'Espacios institucionales',
+    title: 'Una identidad con espacio propio.',
+    description: 'Cada institución cuenta con una portada que presenta su identidad y conduce a los proyectos de su comunidad.',
     className: 'is-identity',
     Icon: Building2,
     visual: 'architecture',
   },
   {
-    key: 'community',
-    eyebrow: 'Comunidad y proyección',
-    title: 'El trabajo merece ser visible.',
-    description: 'Proyectos, actividades e iniciativas encuentran un lugar para compartirse y trascender.',
+    key: 'archive',
+    eyebrow: 'Memoria académica',
+    title: 'Proyectos que permanecen.',
+    description: 'El archivo reúne proyectos académicos con sus autores, descripciones, categorías y recursos asociados.',
     className: 'is-community',
-    Icon: UsersRound,
+    Icon: Archive,
     visual: 'community',
   },
   {
-    key: 'management',
-    eyebrow: 'Gestión de contenidos',
-    title: 'Información con estructura.',
-    description: 'Una experiencia organizada para publicar y mantener el contenido institucional con claridad.',
+    key: 'discovery',
+    eyebrow: 'Búsqueda y exploración',
+    title: 'Contenido fácil de descubrir.',
+    description: 'El catálogo permite explorar por institución, año, área, categoría, etiquetas, colecciones y tipo de recurso.',
     className: 'is-management',
-    Icon: Layers3,
+    Icon: Search,
     visual: 'structure',
   },
   {
     key: 'partnership',
-    eyebrow: 'Implementación y continuidad',
+    eyebrow: 'Desarrollo e implementación',
     title: 'Tecnología con respaldo.',
-    description: 'Alpha Core Solutions desarrolla, implementa, personaliza y acompaña cada solución institucional.',
+    description: 'Alpha Core Solutions desarrolla, implementa y personaliza LEGACY para responder a la identidad y las necesidades de cada institución.',
     className: 'is-partnership',
     Icon: Network,
     visual: 'support',
   },
 ] as const
 
-/** Composición editorial de la propuesta de valor de LEGACY. */
+/** Presenta las capacidades verificadas de LEGACY sin atribuir funciones futuras. */
 export function HomePurpose() {
   return (
     <section id="home-propuesta" className="home-purpose-v3 home-capabilities home-capabilities-editorial" aria-labelledby="home-purpose-title">
@@ -49,11 +49,11 @@ export function HomePurpose() {
         <div>
           <p className="home-eyebrow">{withLegacyName('La propuesta LEGACY')}</p>
           <h2 id="home-purpose-title" className="home-section-title">
-            Una plataforma. Una identidad propia. Una presencia que trasciende.
+            Una plataforma para representar instituciones y preservar su memoria académica.
           </h2>
         </div>
         <p className="home-capabilities-lede">
-          Tecnología, diseño y acompañamiento para que cada institución proyecte quién es y el valor de lo que construye.
+          Espacios institucionales, proyectos organizados y herramientas de exploración reunidos en una experiencia digital.
         </p>
       </header>
 
