@@ -90,7 +90,7 @@ export function HomeExpansion({ onInstitutions }: HomeExpansionProps) {
                 Alpha Core Solutions es el equipo detrás de {withLegacyName('LEGACY')}: diseña, desarrolla, implementa y acompaña la solución para que cada institución tenga un espacio propio.
               </p>
             </div>
-            <div className="home-company-signature" aria-label="Alpha Core Solutions desarrolla y respalda LEGACY">
+            <div className="home-company-signature" role="group" aria-label="Alpha Core Solutions desarrolla y respalda LEGACY">
               <span>Desarrolla · Implementa · Respalda</span>
               <strong>{withLegacyName('LEGACY')}</strong>
             </div>
