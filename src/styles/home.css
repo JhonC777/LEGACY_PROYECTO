@@ -3998,3 +3998,114 @@ button.home-house {
     font-size: 18px;
   }
 }
+
+
+/* Banner rotativo de testimonios · transición breve y continua. */
+.home-v3 .home-testimonial-banner {
+  width: min(100%, 980px);
+  margin-inline: auto;
+}
+.home-v3 .home-testimonial-banner .home-testimonial-shell {
+  width: 100%;
+  max-width: none;
+  min-height: 320px;
+  padding: clamp(24px, 4vw, 46px);
+}
+.home-v3 .home-testimonial-slide {
+  animation: home-testimonial-slide-in 620ms cubic-bezier(.2,.75,.25,1) both;
+}
+@keyframes home-testimonial-slide-in {
+  from { opacity: 0; transform: translate3d(22px, 0, 0); filter: blur(5px); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+}
+.home-v3 .home-testimonial-banner .home-testimonial-person {
+  margin-top: 28px;
+}
+.home-v3 .home-testimonial-banner .home-testimonial-person strong {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+}
+.home-v3 .home-testimonial-banner .home-testimonial-person span {
+  display: block;
+  color: var(--home-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.home-v3 .home-testimonial-banner blockquote {
+  max-width: 760px;
+  min-height: 112px;
+  margin: 28px 0 26px;
+  color: var(--home-white);
+  font-family: var(--font-brand);
+  font-size: clamp(20px, 2.5vw, 30px);
+  line-height: 1.48;
+  text-wrap: pretty;
+}
+.home-v3 .home-testimonial-banner .home-testimonial-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-top: 18px;
+  border-top: 1px solid rgb(255 255 255 / .11);
+}
+.home-v3 .home-testimonial-banner .home-testimonial-controls p {
+  margin: 0;
+  color: rgb(200 202 211 / .75);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.home-v3 .home-testimonial-banner .home-testimonial-actions {
+  display: flex;
+  gap: 9px;
+}
+.home-v3 .home-testimonial-banner .home-testimonial-actions button {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.home-v3 .home-testimonial-banner .home-testimonial-actions svg {
+  width: 17px;
+  height: 17px;
+}
+.home-v3 .home-testimonial-banner .home-testimonial-progress {
+  display: flex;
+  gap: 7px;
+  margin-top: 18px;
+}
+.home-v3 .home-testimonial-banner .home-testimonial-progress button {
+  width: 28px;
+  height: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  cursor: pointer;
+  transition: width 350ms ease, background-color 350ms ease;
+}
+.home-v3 .home-testimonial-banner .home-testimonial-progress button[aria-current='true'] {
+  width: 48px;
+  background: linear-gradient(90deg, #d6b878, #f0d9a0);
+}
+@media (max-width: 760px) {
+  .home-v3 .home-testimonial-banner .home-testimonial-shell {
+    min-height: 0;
+    padding: 22px 18px;
+  }
+  .home-v3 .home-testimonial-banner blockquote {
+    min-height: 0;
+    margin-block: 22px;
+    font-size: clamp(19px, 5.2vw, 24px);
+  }
+  .home-v3 .home-testimonial-banner .home-testimonial-controls {
+    align-items: center;
+    gap: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-v3 .home-testimonial-slide { animation: none; }
+  .home-v3 .home-testimonial-banner .home-testimonial-progress button { transition: none; }
+}
