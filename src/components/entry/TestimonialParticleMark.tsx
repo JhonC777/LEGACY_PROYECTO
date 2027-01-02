@@ -77,8 +77,7 @@ export function TestimonialParticleMark({ index }: { index: number }) {
           field.step(dt)
           field.render(false)
           if (field.shapePhase() === 'drift' && !forming) {
-            nextIndex = (nextIndex + 1) % MARKS.length
-            void form(nextIndex)
+            void form(index)
           }
         }
         raf = requestAnimationFrame(loop)
