@@ -99,6 +99,13 @@
     0 16px 36px -16px rgb(214 184 120 / 0.7);
 }
 
+/* Wordmark Ballet con contraste suficiente sobre el CTA dorado. */
+.home-btn.is-gold .legacy-name { color: #0b0b0d; font-size: 1.38em; }
+.home-btn.is-gold .legacy-name-script {
+  background-image: linear-gradient(100deg, #0b0b0d 0%, #2a2113 50%, #0b0b0d 100%);
+  -webkit-text-stroke: 0.012em #0b0b0d;
+}
+
 /* destello que cruza el botón al pasar el cursor */
 .home-btn.is-gold::after {
   content: '';
@@ -1956,6 +1963,25 @@ button.home-house {
 }
 
 
+/* Escritorio · composición editorial 2 × 2 con calle central para el sello. */
+@media (min-width: 761px) {
+  .home-capabilities-editorial .home-capabilities-grid {
+    display: grid; width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto; gap: clamp(56px, 7vw, 104px);
+  }
+  .home-capabilities-editorial .home-capability-editorial,
+  .home-capabilities-editorial .home-capability-editorial.is-identity,
+  .home-capabilities-editorial .home-capability-editorial.is-community,
+  .home-capabilities-editorial .home-capability-editorial.is-management,
+  .home-capabilities-editorial .home-capability-editorial.is-partnership {
+    display: flex; grid-column: auto !important; grid-row: auto !important;
+    width: 100%; min-width: 0; min-height: clamp(230px, 20vw, 252px);
+    flex-direction: row; align-items: stretch; justify-content: flex-start;
+    gap: 0; padding: 0;
+  }
+}
+
 /* Corrección de composición móvil: anula los spans heredados del mosaico anterior. */
 @media (max-width: 760px) {
   .home-capabilities-editorial .home-capabilities-stage {
@@ -1978,10 +2004,13 @@ button.home-house {
   .home-capabilities-editorial .home-capability-editorial.is-partnership {
     grid-column: 1 / -1 !important;
     grid-row: auto !important;
+    display: flex;
     width: 100%;
     min-width: 0;
     min-height: 206px;
     flex-direction: row;
+    align-items: stretch;
+    gap: 0;
   }
 
   .home-capabilities-editorial .home-capability-visual {
@@ -2102,7 +2131,8 @@ button.home-house {
 .home-expansion-heading .home-section-title,
 .home-company-copy .home-section-title,
 .home-contact-panel .home-section-title {
-  max-width: 18ch; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.08;
+  max-width: min(18ch, 100%); font-size: clamp(28px, 3.2vw, 46px); line-height: 1.08;
+  overflow-wrap: normal; hyphens: none;
 }
 .home-company-copy .home-section-title {
   max-width: 22ch;
@@ -2149,7 +2179,7 @@ button.home-house {
   box-shadow: 0 0 0 32px rgb(214 184 120 / .025), 0 0 0 72px rgb(214 184 120 / .02);
   pointer-events: none;
 }
-.home-company-copy, .home-company-signature { position: relative; z-index: 1; }
+.home-company-copy, .home-company-signature { position: relative; z-index: 1; min-width: 0; }
 .home-company-name { margin: 0 0 22px; font: 600 11px/1.4 var(--font-sans); letter-spacing: .22em; color: var(--home-gold); }
 .home-company-copy .home-section-sub { max-width: 620px; margin-top: 18px; }
 .home-company-signature { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; padding-bottom: 8px; text-align: right; }
@@ -2173,6 +2203,7 @@ button.home-house {
 @media (max-width: 480px) {
   .home-expansion-heading .home-section-title, .home-company-copy .home-section-title,
   .home-contact-panel .home-section-title { font-size: 32px; }
+  .home-company-copy .home-section-title { font-size: clamp(21px, 6.6vw, 29px); }
   .home-company-panel { padding: 26px 20px; border-radius: 18px; }
   .home-process-aside { padding: 22px; }
   .home-contact-panel { padding-inline: 8px; }
@@ -3013,6 +3044,12 @@ button.home-house {
   }
 }
 
+/* Dola · el círculo decorativo del panel de empresa vuelve a salir del flujo. */
+.home-v3 .home-company-panel > .home-company-orbit { position: absolute; z-index: 0; }
+@media (min-width: 761px) {
+  .home-v3 .home-company-panel { grid-template-columns: minmax(0, 1fr) minmax(190px, 0.34fr); }
+}
+
 /* Fase 1 · panel de empresa: el orbit decorativo no debe ocupar una columna del grid.
    Diagnóstico DOM: era el primer hijo en flujo (602px) y empujaba la copia a 228px,
    recortando su título. Fuera del flujo, copia y firma recuperan sus columnas. */
@@ -3031,4 +3068,1141 @@ button.home-house {
 
 @media (max-width: 760px) {
   .home-v3 .home-difference-item h3 { font-size: 14px; }
+}
+
+
+/* HOME 2027 · Sistema de espacio y retícula
+   Prioridad: distribuir el contenido según su cantidad real, evitar columnas vacías
+   y dar a cada bloque una anchura útil en escritorio, tablet y móvil. */
+.home-v3 .home-container {
+  width: min(100% - 2 * clamp(20px, 5vw, 76px), 1440px);
+  margin-inline: auto;
+}
+
+.home-v3 .home-capabilities {
+  width: min(100% - 2 * clamp(20px, 5vw, 76px), 1440px);
+  margin-inline: auto;
+}
+
+.home-v3 .home-capabilities-intro {
+  width: 100%;
+  max-width: none;
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, .85fr);
+  gap: clamp(36px, 6vw, 100px);
+  margin-bottom: clamp(30px, 4vw, 56px);
+}
+
+.home-v3 .home-capabilities-intro > div,
+.home-v3 .home-capabilities-lede {
+  min-width: 0;
+}
+
+.home-v3 .home-capabilities-intro .home-section-title {
+  max-width: 19ch;
+  font-size: clamp(34px, 4.1vw, 58px);
+  line-height: 1.08;
+}
+
+.home-v3 .home-capabilities-lede {
+  max-width: 42ch;
+  margin: 0;
+  align-self: end;
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.7;
+}
+
+.home-v3 .home-capabilities-stage,
+.home-v3 .home-capabilities-grid {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (min-width: 761px) {
+  .home-v3 .home-capabilities-editorial .home-capabilities-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(248px, auto);
+    gap: clamp(18px, 2vw, 28px);
+    padding: 0;
+  }
+
+  .home-v3 .home-capabilities-editorial .home-capability-editorial,
+  .home-v3 .home-capabilities-editorial .home-capability-editorial:nth-child(2),
+  .home-v3 .home-capabilities-editorial .home-capability-editorial:nth-child(4) {
+    min-height: 248px;
+    height: 100%;
+    transform: none;
+    border-radius: 24px;
+  }
+
+  .home-v3 .home-capabilities-editorial .home-capability-editorial:hover,
+  .home-v3 .home-capabilities-editorial .home-capability-editorial:nth-child(2):hover,
+  .home-v3 .home-capabilities-editorial .home-capability-editorial:nth-child(4):hover {
+    transform: translateY(-4px);
+  }
+
+  .home-v3 .home-capabilities-editorial .home-capability-content {
+    width: min(100%, 620px);
+    padding: clamp(28px, 3vw, 42px);
+  }
+
+  .home-v3 .home-capabilities-editorial .home-capability-editorial h3 {
+    max-width: 19ch;
+    font-size: clamp(22px, 1.8vw, 28px);
+    line-height: 1.16;
+  }
+
+  .home-v3 .home-capabilities-editorial .home-capability-description {
+    max-width: 48ch;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+}
+
+/* Cuatro pilares: dos columnas amplias, no cuatro columnas estrechas. */
+.home-v3 .home-expansion-difference .home-difference-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  border: 0;
+}
+
+.home-v3 .home-expansion-difference .home-difference-item {
+  min-width: 0;
+  min-height: 230px;
+  padding: clamp(24px, 3vw, 38px);
+  border: 1px solid var(--home-glass-edge);
+  border-radius: 22px;
+}
+
+.home-v3 .home-expansion-difference .home-difference-item:first-child,
+.home-v3 .home-expansion-difference .home-difference-item:last-child {
+  padding-inline: clamp(24px, 3vw, 38px);
+}
+
+.home-v3 .home-expansion-difference .home-difference-index {
+  margin-bottom: 22px;
+}
+
+.home-v3 .home-expansion-difference .home-difference-icon {
+  margin-bottom: 18px;
+}
+
+.home-v3 .home-expansion-difference .home-difference-item h3 {
+  max-width: 24ch;
+  font-size: clamp(20px, 1.65vw, 25px);
+  line-height: 1.22;
+}
+
+.home-v3 .home-expansion-difference .home-difference-item p {
+  max-width: 48ch;
+}
+
+/* El flujo tiene tres pasos: tres columnas reales, sin una cuarta celda vacía. */
+.home-v3 .home-expansion-workflow .home-difference-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  border: 0;
+}
+
+.home-v3 .home-expansion-workflow .home-difference-item {
+  min-width: 0;
+  min-height: 220px;
+  padding: clamp(24px, 2.8vw, 36px);
+  border: 1px solid var(--home-glass-edge);
+  border-radius: 22px;
+}
+
+.home-v3 .home-expansion-workflow .home-difference-item h3 {
+  max-width: 22ch;
+  font-size: clamp(20px, 1.6vw, 24px);
+}
+
+.home-v3 .home-expansion-workflow .home-difference-item p {
+  max-width: 42ch;
+}
+
+/* Administración: panel y cuatro herramientas comparten el ancho disponible. */
+.home-v3 .home-expansion-platform .home-advantages-panel {
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  gap: clamp(28px, 5vw, 72px);
+  padding: clamp(30px, 4vw, 58px);
+}
+
+.home-v3 .home-expansion-platform .home-advantages-panel > div:last-child {
+  min-width: 0;
+  align-self: stretch;
+  align-content: center;
+}
+
+.home-v3 .home-expansion-platform .home-advantages-panel > div:last-child > div {
+  min-width: 0;
+  min-height: 142px;
+  padding: clamp(16px, 1.8vw, 24px);
+}
+
+.home-v3 .home-expansion-platform .home-advantages-panel h2 {
+  max-width: 17ch;
+}
+
+.home-v3 .home-expansion-advantages .home-advantages-panel {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 88px);
+  padding: clamp(32px, 4.5vw, 64px);
+}
+
+.home-v3 .home-expansion-advantages .home-section-title {
+  max-width: 17ch;
+}
+
+.home-v3 .home-advantages-list {
+  gap: 0;
+}
+
+.home-v3 .home-advantages-list li {
+  padding: 17px 0;
+  border-bottom: 1px solid rgb(255 255 255 / .09);
+  font-size: clamp(14px, 1.1vw, 16px);
+}
+
+.home-v3 .home-advantages-list li:last-child {
+  border-bottom: 0;
+}
+
+/* Los paneles finales aprovechan el ancho del contenedor y mantienen jerarquía. */
+.home-v3 .home-overview-layout {
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr);
+  gap: clamp(34px, 6vw, 92px);
+}
+
+.home-v3 .home-overview-note {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(26px, 3vw, 42px);
+}
+
+.home-v3 .home-overview-note p {
+  max-width: 29ch;
+}
+
+.home-v3 .home-company-panel {
+  grid-template-columns: minmax(0, 1.4fr) minmax(220px, .6fr);
+  gap: clamp(28px, 5vw, 72px);
+  padding: clamp(34px, 5vw, 72px);
+}
+
+.home-v3 .home-company-signature {
+  align-self: center;
+}
+
+.home-v3 .home-contact-panel {
+  padding: clamp(38px, 5vw, 72px);
+}
+
+.home-v3 .home-contact-panel .home-section-title {
+  max-width: 21ch;
+}
+
+.home-v3 .home-contact-panel > .mt-6 {
+  justify-content: center;
+}
+
+.home-v3 .home-testimonial-shell {
+  width: min(100%, 1080px);
+  max-width: none;
+  padding: clamp(28px, 4.5vw, 58px);
+}
+
+@media (max-width: 1020px) {
+  .home-v3 .home-capabilities-intro {
+    grid-template-columns: minmax(0, 1fr) minmax(220px, .8fr);
+    gap: 32px;
+  }
+
+  .home-v3 .home-expansion-platform .home-advantages-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-v3 .home-expansion-platform .home-advantages-panel > div:last-child {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-v3 .home-expansion-advantages .home-advantages-panel {
+    gap: 32px;
+  }
+}
+
+@media (max-width: 760px) {
+  .home-v3 .home-container,
+  .home-v3 .home-capabilities {
+    width: min(100% - 36px, 620px);
+  }
+
+  .home-v3 .home-capabilities-intro,
+  .home-v3 .home-overview-layout,
+  .home-v3 .home-expansion-advantages .home-advantages-panel,
+  .home-v3 .home-company-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-v3 .home-capabilities-intro {
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+
+  .home-v3 .home-capabilities-intro .home-section-title {
+    max-width: 20ch;
+    font-size: clamp(30px, 7vw, 42px);
+  }
+
+  .home-v3 .home-capabilities-lede {
+    max-width: 56ch;
+    padding-left: 16px;
+  }
+
+  .home-v3 .home-capabilities-editorial .home-capabilities-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+    gap: 14px;
+  }
+
+  .home-v3 .home-capabilities-editorial .home-capability-editorial,
+  .home-v3 .home-capabilities-editorial .home-capability-editorial:nth-child(2),
+  .home-v3 .home-capabilities-editorial .home-capability-editorial:nth-child(4) {
+    min-height: 190px;
+    height: auto;
+    transform: none;
+    border-radius: 20px;
+  }
+
+  .home-v3 .home-capabilities-editorial .home-capability-content {
+    padding: 26px 24px;
+  }
+
+  .home-v3 .home-capabilities-editorial .home-capability-editorial h3 {
+    max-width: 20ch;
+    font-size: clamp(21px, 5.5vw, 25px);
+  }
+
+  .home-v3 .home-expansion-difference .home-difference-grid,
+  .home-v3 .home-expansion-workflow .home-difference-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .home-v3 .home-expansion-difference .home-difference-item,
+  .home-v3 .home-expansion-workflow .home-difference-item {
+    min-height: 0;
+    padding: 24px;
+  }
+
+  .home-v3 .home-expansion-platform .home-advantages-panel {
+    padding: 26px 22px;
+  }
+
+  .home-v3 .home-expansion-advantages .home-advantages-panel {
+    padding: 28px 24px;
+  }
+
+  .home-v3 .home-company-panel {
+    gap: 24px;
+    padding: 30px 24px;
+  }
+
+  .home-v3 .home-company-signature {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .home-v3 .home-overview-note {
+    min-height: 0;
+    margin-top: 0;
+  }
+
+  .home-v3 .home-testimonial-shell {
+    padding: 24px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-v3 .home-container,
+  .home-v3 .home-capabilities {
+    width: calc(100% - 32px);
+  }
+
+  .home-v3 .home-capabilities-editorial .home-capability-editorial {
+    min-height: 184px;
+  }
+
+  .home-v3 .home-capabilities-editorial .home-capability-content {
+    padding: 24px 20px;
+  }
+
+  .home-v3 .home-capabilities-editorial .home-capability-icon {
+    top: 14px;
+    right: 16px;
+    width: 38px;
+    height: 38px;
+  }
+
+  .home-v3 .home-expansion-platform .home-advantages-panel > div:last-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-v3 .home-expansion-platform .home-advantages-panel > div:last-child > div {
+    min-height: 0;
+  }
+
+  .home-v3 .home-expansion-advantages .home-advantages-panel,
+  .home-v3 .home-company-panel {
+    padding: 24px 20px;
+  }
+
+  .home-v3 .home-contact-panel {
+    padding: 30px 18px;
+  }
+
+  .home-v3 .home-contact-panel .mt-6 {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .home-v3 .home-contact-panel .home-btn {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .home-v3 .home-testimonial-topline {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+}
+
+
+/* HOME 2027 · Mobile-first fit pass
+   El marco ocupa el ancho útil del teléfono; el contenido nunca se sale de él. */
+@media (max-width: 760px) {
+  .home-v3,
+  .home-v3 * {
+    box-sizing: border-box;
+  }
+
+  .home-v3 .home-container,
+  .home-v3 .home-capabilities {
+    width: calc(100% - 28px);
+    max-width: 620px;
+    margin-inline: auto;
+  }
+
+  .home-v3 .home-expansion,
+  .home-v3 .home-purpose-v3 {
+    width: 100%;
+    min-width: 0;
+    overflow: clip;
+  }
+
+  .home-v3 .home-expansion {
+    padding-block: clamp(38px, 9vw, 58px);
+  }
+
+  .home-v3 .home-expansion-heading {
+    width: 100%;
+    max-width: none;
+    margin-bottom: 22px;
+  }
+
+  .home-v3 .home-section-title {
+    max-width: 100%;
+    font-size: clamp(27px, 7.1vw, 36px);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    overflow-wrap: anywhere;
+  }
+
+  .home-v3 .home-section-sub {
+    max-width: 100%;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  /* Un solo carril en móvil: tarjetas grandes y legibles, sin mini-columnas. */
+  .home-v3 .home-difference-grid,
+  .home-v3 .home-expansion-difference .home-difference-grid,
+  .home-v3 .home-expansion-workflow .home-difference-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    gap: 12px;
+    border: 0;
+  }
+
+  .home-v3 .home-difference-item,
+  .home-v3 .home-expansion-difference .home-difference-item,
+  .home-v3 .home-expansion-workflow .home-difference-item {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    height: auto;
+    padding: 22px 20px;
+    border-radius: 18px;
+  }
+
+  .home-v3 .home-difference-index {
+    margin-bottom: 14px;
+  }
+
+  .home-v3 .home-difference-icon {
+    width: 26px;
+    height: 26px;
+    margin-bottom: 12px;
+  }
+
+  .home-v3 .home-difference-item h3,
+  .home-v3 .home-expansion-difference .home-difference-item h3,
+  .home-v3 .home-expansion-workflow .home-difference-item h3 {
+    max-width: 100%;
+    margin-block: 0 8px;
+    font-size: clamp(19px, 5.2vw, 23px);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .home-v3 .home-difference-item p,
+  .home-v3 .home-expansion-difference .home-difference-item p,
+  .home-v3 .home-expansion-workflow .home-difference-item p {
+    max-width: 100%;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .home-v3 .home-capabilities-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .home-v3 .home-capabilities-intro > div {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .home-v3 .home-capabilities-intro .home-section-title {
+    max-width: 100%;
+    font-size: clamp(27px, 7.1vw, 36px);
+    line-height: 1.12;
+  }
+
+  .home-v3 .home-capabilities-lede {
+    max-width: 100%;
+    margin: 0;
+    padding: 0 0 0 13px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .home-v3 .home-capabilities-stage,
+  .home-v3 .home-capabilities-grid {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .home-v3 .home-capabilities-editorial .home-capabilities-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+    gap: 12px;
+  }
+
+  .home-v3 .home-capabilities-editorial .home-capability-editorial,
+  .home-v3 .home-capabilities-editorial .home-capability-editorial:nth-child(2),
+  .home-v3 .home-capabilities-editorial .home-capability-editorial:nth-child(4) {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    height: auto;
+    transform: none;
+    border-radius: 18px;
+  }
+
+  .home-v3 .home-capabilities-editorial .home-capability-visual {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .home-v3 .home-capabilities-editorial .home-capability-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    min-width: 0;
+    padding: 24px 20px 22px;
+  }
+
+  .home-v3 .home-capabilities-editorial .home-capability-eyebrow {
+    max-width: calc(100% - 48px);
+    margin-bottom: 10px;
+    font-size: 10px;
+    line-height: 1.4;
+    letter-spacing: .13em;
+  }
+
+  .home-v3 .home-capabilities-editorial .home-capability-editorial h3 {
+    max-width: 100%;
+    margin: 0 0 8px;
+    font-size: clamp(21px, 5.6vw, 25px);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
+  .home-v3 .home-capabilities-editorial .home-capability-description {
+    max-width: 100%;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.58;
+  }
+
+  .home-v3 .home-capabilities-editorial .home-capability-icon {
+    top: 16px;
+    right: 16px;
+    width: 34px;
+    height: 34px;
+  }
+
+  /* Panels: una columna y todo el contenido dentro del marco. */
+  .home-v3 .home-overview-layout,
+  .home-v3 .home-expansion-advantages .home-advantages-panel,
+  .home-v3 .home-expansion-platform .home-advantages-panel,
+  .home-v3 .home-company-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    min-width: 0;
+    gap: 18px;
+  }
+
+  .home-v3 .home-overview-layout {
+    gap: 16px;
+  }
+
+  .home-v3 .home-overview-note,
+  .home-v3 .home-expansion-advantages .home-advantages-panel,
+  .home-v3 .home-expansion-platform .home-advantages-panel,
+  .home-v3 .home-company-panel,
+  .home-v3 .home-contact-panel {
+    padding: 22px 20px;
+    border-radius: 18px;
+  }
+
+  .home-v3 .home-overview-note {
+    min-height: 0;
+    margin: 0;
+  }
+
+  .home-v3 .home-overview-note p,
+  .home-v3 .home-company-copy,
+  .home-v3 .home-company-copy .home-section-sub {
+    max-width: 100%;
+  }
+
+  .home-v3 .home-expansion-platform .home-advantages-panel > div,
+  .home-v3 .home-expansion-platform .home-advantages-panel > div:last-child {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .home-v3 .home-expansion-platform .home-advantages-panel > div:last-child {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .home-v3 .home-expansion-platform .home-advantages-panel > div:last-child > div {
+    min-width: 0;
+    min-height: 0;
+    padding: 14px 12px;
+    border-radius: 14px;
+    overflow-wrap: anywhere;
+  }
+
+  .home-v3 .home-expansion-platform .home-advantages-panel > div:last-child > div p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .home-v3 .home-expansion-advantages .home-advantages-panel {
+    gap: 16px;
+  }
+
+  .home-v3 .home-advantages-list {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .home-v3 .home-advantages-list li {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr);
+    gap: 10px;
+    padding: 12px 0;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .home-v3 .home-advantages-list li span {
+    min-width: 0;
+  }
+
+  .home-v3 .home-company-panel {
+    position: relative;
+    gap: 18px;
+  }
+
+  .home-v3 .home-company-orbit {
+    inset: 0 auto auto 0;
+    max-width: 100%;
+  }
+
+  .home-v3 .home-company-signature {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    width: 100%;
+    min-width: 0;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  .home-v3 .home-contact-panel {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .home-v3 .home-contact-panel .mt-6 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    gap: 10px;
+  }
+
+  .home-v3 .home-contact-panel .home-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding-inline: 16px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  /* Testimonios: controles y texto no se salen del vidrio. */
+  .home-v3 .home-testimonial-shell {
+    width: 100%;
+    min-width: 0;
+    padding: 20px 16px;
+    border-radius: 18px;
+  }
+
+  .home-v3 .home-testimonial-topline {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 9px;
+    line-height: 1.45;
+  }
+
+  .home-v3 .home-testimonial-person {
+    min-width: 0;
+    gap: 10px;
+  }
+
+  .home-v3 .home-testimonial-person > div:last-child {
+    min-width: 0;
+  }
+
+  .home-v3 .home-testimonial-person span {
+    overflow-wrap: anywhere;
+  }
+
+  .home-v3 .home-testimonial-card blockquote {
+    max-width: 100%;
+    font-size: clamp(18px, 5vw, 22px);
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .home-v3 .home-testimonial-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .home-v3 .home-testimonial-controls p {
+    flex: 1 1 150px;
+    min-width: 0;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .home-v3 .home-testimonial-actions {
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 390px) {
+  .home-v3 .home-container,
+  .home-v3 .home-capabilities {
+    width: calc(100% - 24px);
+  }
+
+  .home-v3 .home-expansion {
+    padding-block: 34px;
+  }
+
+  .home-v3 .home-capabilities-editorial .home-capability-content,
+  .home-v3 .home-difference-item,
+  .home-v3 .home-expansion-difference .home-difference-item,
+  .home-v3 .home-expansion-workflow .home-difference-item {
+    padding-inline: 17px;
+  }
+
+  .home-v3 .home-expansion-platform .home-advantages-panel > div:last-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-v3 .home-testimonial-shell {
+    padding-inline: 14px;
+  }
+}
+
+/* Refinamiento Android: CTA completo y herramientas con ritmo compacto. */
+@media (max-width: 760px) {
+  .home-v3 .home-expansion-platform .home-advantages-panel > div:first-child {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .home-v3 .home-expansion-platform .home-advantages-panel > div:first-child .home-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 100%;
+    min-height: 52px;
+    padding: 13px 16px;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .home-v3 .home-expansion-platform .home-advantages-panel > div:first-child .home-btn-icon {
+    flex: 0 0 18px;
+  }
+
+  .home-v3 .home-expansion-platform .home-advantages-panel > div:last-child > div h3 {
+    font-size: 15px;
+    line-height: 1.3;
+  }
+
+  .home-v3 .home-expansion-platform .home-advantages-panel > div:last-child > div p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .home-v3 .home-expansion-heading {
+    margin-bottom: 24px;
+  }
+
+  .home-v3 .home-section-sub {
+    text-wrap: pretty;
+  }
+}
+
+@media (min-width: 420px) and (max-width: 760px) {
+  .home-v3 .home-expansion-platform .home-advantages-panel > div:last-child {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+
+/* Testimonios de demostración · composición editorial adaptable. */
+.home-v3 .home-testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+.home-v3 .home-testimonials-grid .home-testimonial-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  min-height: 100%;
+  padding: clamp(20px, 2.2vw, 28px);
+}
+.home-v3 .home-testimonials-grid .home-testimonial-person {
+  margin-top: 22px;
+}
+.home-v3 .home-testimonials-grid .home-testimonial-person strong {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+}
+.home-v3 .home-testimonials-grid .home-testimonial-person span {
+  display: block;
+  color: var(--home-muted);
+  font-size: 10px;
+  line-height: 1.45;
+}
+.home-v3 .home-testimonials-grid blockquote {
+  margin: 22px 0 0;
+  color: var(--home-white);
+  font-family: var(--font-brand);
+  font-size: clamp(16px, 1.55vw, 19px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.home-v3 .home-testimonials-disclaimer {
+  max-width: 780px;
+  margin: 18px auto 0;
+  color: rgb(200 202 211 / .72);
+  font-size: 11px;
+  line-height: 1.55;
+  text-align: center;
+}
+@media (max-width: 900px) {
+  .home-v3 .home-testimonials-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .home-v3 .home-testimonials-grid .home-testimonial-shell {
+    min-height: 0;
+    padding: 22px 20px;
+  }
+  .home-v3 .home-testimonials-grid blockquote {
+    font-size: 18px;
+  }
+}
+
+
+/* Banner rotativo de testimonios · transición breve y continua. */
+.home-v3 .home-testimonial-banner {
+  width: min(100%, 980px);
+  margin-inline: auto;
+}
+.home-v3 .home-testimonial-banner .home-testimonial-shell {
+  width: 100%;
+  max-width: none;
+  min-height: 320px;
+  padding: clamp(24px, 4vw, 46px);
+}
+.home-v3 .home-testimonial-slide {
+  animation: home-testimonial-slide-in 620ms cubic-bezier(.2,.75,.25,1) both;
+}
+@keyframes home-testimonial-slide-in {
+  from { opacity: 0; transform: translate3d(22px, 0, 0); filter: blur(5px); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+}
+.home-v3 .home-testimonial-banner .home-testimonial-person {
+  margin-top: 28px;
+}
+.home-v3 .home-testimonial-banner .home-testimonial-person strong {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+}
+.home-v3 .home-testimonial-banner .home-testimonial-person span {
+  display: block;
+  color: var(--home-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.home-v3 .home-testimonial-banner blockquote {
+  max-width: 760px;
+  min-height: 112px;
+  margin: 28px 0 26px;
+  color: var(--home-white);
+  font-family: var(--font-brand);
+  font-size: clamp(20px, 2.5vw, 30px);
+  line-height: 1.48;
+  text-wrap: pretty;
+}
+.home-v3 .home-testimonial-banner .home-testimonial-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-top: 18px;
+  border-top: 1px solid rgb(255 255 255 / .11);
+}
+.home-v3 .home-testimonial-banner .home-testimonial-controls p {
+  margin: 0;
+  color: rgb(200 202 211 / .75);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.home-v3 .home-testimonial-banner .home-testimonial-actions {
+  display: flex;
+  gap: 9px;
+}
+.home-v3 .home-testimonial-banner .home-testimonial-actions button {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.home-v3 .home-testimonial-banner .home-testimonial-actions svg {
+  width: 17px;
+  height: 17px;
+}
+.home-v3 .home-testimonial-banner .home-testimonial-progress {
+  display: flex;
+  gap: 7px;
+  margin-top: 18px;
+}
+.home-v3 .home-testimonial-banner .home-testimonial-progress button {
+  width: 28px;
+  height: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  cursor: pointer;
+  transition: width 350ms ease, background-color 350ms ease;
+}
+.home-v3 .home-testimonial-banner .home-testimonial-progress button[aria-current='true'] {
+  width: 48px;
+  background: linear-gradient(90deg, #d6b878, #f0d9a0);
+}
+@media (max-width: 760px) {
+  .home-v3 .home-testimonial-banner .home-testimonial-shell {
+    min-height: 0;
+    padding: 22px 18px;
+  }
+  .home-v3 .home-testimonial-banner blockquote {
+    min-height: 0;
+    margin-block: 22px;
+    font-size: clamp(19px, 5.2vw, 24px);
+  }
+  .home-v3 .home-testimonial-banner .home-testimonial-controls {
+    align-items: center;
+    gap: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-v3 .home-testimonial-slide { animation: none; }
+  .home-v3 .home-testimonial-banner .home-testimonial-progress button { transition: none; }
+}
+
+
+/* Banner de testimonios: símbolos construidos con el mismo enjambre del Hero. */
+.home-v3 .home-testimonial-layout {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.72fr) minmax(0, 2fr);
+  align-items: center;
+  gap: clamp(18px, 3vw, 38px);
+  min-height: 205px;
+  padding-block: 18px 12px;
+}
+.home-v3 .home-testimonial-mark {
+  display: grid;
+  min-width: 0;
+  min-height: 190px;
+  place-items: center;
+  overflow: hidden;
+}
+.home-v3 .home-testimonial-particle-mark {
+  display: block;
+  width: min(100%, 210px);
+  height: 190px;
+  overflow: visible;
+}
+.home-v3 .home-testimonial-layout .home-testimonial-slide {
+  min-width: 0;
+  animation: home-testimonial-slide-in 620ms cubic-bezier(.2,.75,.25,1) both;
+}
+.home-v3 .home-testimonial-layout blockquote {
+  min-height: 0;
+  margin: 24px 0 12px;
+}
+@media (max-width: 620px) {
+  .home-v3 .home-testimonial-layout {
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 12px;
+    min-height: 0;
+    padding-block: 12px 18px;
+  }
+  .home-v3 .home-testimonial-mark {
+    min-height: 145px;
+  }
+  .home-v3 .home-testimonial-particle-mark {
+    width: 112px;
+    height: 145px;
+  }
+  .home-v3 .home-testimonial-layout .home-testimonial-person {
+    margin-top: 10px;
+  }
+  .home-v3 .home-testimonial-layout blockquote {
+    margin: 16px 0 8px;
+    font-size: clamp(16px, 4.3vw, 20px);
+    line-height: 1.45;
+  }
+}
+@media (max-width: 360px) {
+  .home-v3 .home-testimonial-layout {
+    grid-template-columns: 82px minmax(0, 1fr);
+    gap: 8px;
+  }
+  .home-v3 .home-testimonial-particle-mark {
+    width: 90px;
+    height: 132px;
+  }
+}
+
+
+/* Testimonio tipográfico: las partículas forman el comentario completo. */
+.home-v3 .home-testimonial-banner .home-testimonial-layout {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  padding: 24px 0 18px;
+}
+.home-v3 .home-testimonial-particle-text {
+  display: block;
+  width: 100%;
+  height: clamp(220px, 25vw, 300px);
+  overflow: visible;
+}
+@media (max-width: 760px) {
+  .home-v3 .home-testimonial-banner .home-testimonial-layout {
+    padding: 18px 0 12px;
+  }
+  .home-v3 .home-testimonial-particle-text {
+    height: 260px;
+  }
+}
+@media (max-width: 390px) {
+  .home-v3 .home-testimonial-particle-text {
+    height: 300px;
+  }
 }

@@ -108,7 +108,7 @@ export function HomeHero({ onExplore, onInstitutions, onScrollCue }: HomeHeroPro
             ) : null}
           </div>
 
-          <div className="home-hero-relationship" data-intro="7" aria-label="Alpha Core Solutions desarrolla, implementa y respalda LEGACY">
+          <div className="home-hero-relationship" data-intro="7" role="group" aria-label="Alpha Core Solutions desarrolla, implementa y respalda LEGACY">
             <div className="home-relationship-company">
               <span className="home-relationship-label">Empresa responsable</span>
               <strong>ALPHA CORE SOLUTIONS</strong>

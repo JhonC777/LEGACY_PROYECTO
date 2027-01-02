@@ -10,9 +10,9 @@ import { useLocation } from 'react-router-dom'
 
 export const SITE_NAME = 'Legacy'
 export const SITE_URL = 'https://legacy-proyecto.vercel.app'
-export const DEFAULT_TITLE = 'Legacy — Donde el conocimiento deja legado'
+export const DEFAULT_TITLE = 'LEGACY — Solución digital para instituciones educativas'
 export const DEFAULT_DESCRIPTION =
-  'Legacy es el museo digital del legado estudiantil: archivo académico donde cada institución preserva y proyecta los proyectos de sus estudiantes.'
+  'Transformamos la presencia digital de las instituciones educativas: identidad propia, comunidad y memoria institucional en una plataforma creada por Alpha Core Solutions.'
 
 type PageMeta = {
   /** Título de la página; se completa con « · Legacy». Vacío = título por defecto. */

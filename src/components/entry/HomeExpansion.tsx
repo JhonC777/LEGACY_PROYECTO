@@ -1,22 +1,126 @@
-import { ArrowRight, Check, Compass, Layers3, ShieldCheck, Sparkles, WandSparkles } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { ArrowLeft, ArrowRight, Archive, Building2, Check, Compass, FolderKanban, History, Layers3, Search, Settings2, UploadCloud } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { withLegacyName } from '@/components/brand/LegacyName'
-import { HomeTestimonials } from './HomeTestimonials'
-
-type HomeExpansionProps = { onInstitutions: () => void }
+import { TestimonialParticleMark } from '@/components/entry/TestimonialParticleMark'
 
 const DIFFERENTIATORS = [
-  { Icon: Compass, title: 'Identidad propia', text: 'Cada espacio refleja la esencia, la historia y el carácter de su comunidad educativa.' },
-  { Icon: Layers3, title: 'Todo en un mismo entorno', text: 'Proyectos, contenidos e iniciativas organizados para encontrarse y compartirse con claridad.' },
-  { Icon: WandSparkles, title: 'Diseño a la medida', text: 'Una experiencia visual y funcional adaptada a las necesidades de cada institución.' },
-  { Icon: ShieldCheck, title: 'Acompañamiento real', text: 'Alpha Core Solutions desarrolla, implementa y respalda la continuidad de la solución.' },
+  { Icon: Building2, title: 'Un espacio para cada institución', text: 'Cada institución cuenta con una portada propia para presentar su identidad y dar contexto a los proyectos de su comunidad.' },
+  { Icon: Archive, title: 'Memoria académica organizada', text: 'Los proyectos se reúnen en un archivo consultable, con información que permite reconocer su autoría, contexto y recorrido.' },
+  { Icon: Search, title: 'Exploración con criterios claros', text: 'El catálogo permite descubrir contenidos por institución, año, área, categoría, etiquetas, colecciones y tipo de recurso.' },
+  { Icon: Layers3, title: 'Una experiencia conectada', text: 'Portadas institucionales, proyectos destacados, colecciones y fichas de proyecto forman parte de un mismo entorno.' },
+]
+
+const DEMO_TESTIMONIALS = [
+  {
+    role: 'Perspectiva de rectoría',
+    initial: 'R',
+    quote: 'Es importante contar con un espacio que presente la identidad de la institución y permita conservar el trabajo que construye su comunidad.',
+  },
+  {
+    role: 'Perspectiva docente',
+    initial: 'D',
+    quote: 'Organizar los proyectos en un mismo lugar facilita compartir procesos, reconocer la autoría y volver a consultar lo que se ha desarrollado.',
+  },
+  {
+    role: 'Perspectiva estudiantil',
+    initial: 'E',
+    quote: 'Poder explorar proyectos de otros cursos ayuda a conocer las ideas y el trabajo que hacen parte de la vida de la institución.',
+  },
+] as const
+
+const WORKFLOW = [
+  { number: '01', title: 'La institución tiene su espacio', text: 'Su portada presenta la identidad institucional y sirve como punto de entrada a su archivo académico.' },
+  { number: '02', title: 'El equipo organiza los proyectos', text: 'Los administradores crean y editan proyectos, incorporan recursos y mantienen organizada la información.' },
+  { number: '03', title: 'La comunidad puede explorar', text: 'Visitantes y estudiantes consultan los espacios públicos, descubren proyectos y recorren sus contenidos.' },
+]
+
+const ADMIN_TOOLS = [
+  { Icon: FolderKanban, label: 'Proyectos', text: 'Crear, editar y organizar fichas de proyectos.' },
+  { Icon: UploadCloud, label: 'Cargas', text: 'Gestionar los archivos y recursos asociados.' },
+  { Icon: History, label: 'Historial', text: 'Consultar el registro disponible de actividad administrativa.' },
+  { Icon: Settings2, label: 'Ajustes', text: 'Administrar la configuración del espacio institucional.' },
 ]
 
 const ADVANTAGES = [
-  'Una presencia digital coherente con la identidad institucional.',
-  'Información y proyectos organizados en una experiencia clara.',
-  'Un espacio que facilita comunicar, compartir y preservar el trabajo educativo.',
-  'Una solución implementada y acompañada por Alpha Core Solutions.',
+  'Una presencia digital alineada con la identidad de la institución.',
+  'Proyectos y recursos reunidos en un archivo fácil de recorrer.',
+  'Herramientas de búsqueda y filtros para encontrar contenidos.',
+  'Un entorno administrativo para mantener actualizado el espacio.',
 ]
+
+
+function HomeTestimonials() {
+  const [activeIndex, setActiveIndex] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const active = DEMO_TESTIMONIALS[activeIndex]
+
+  useEffect(() => {
+    if (paused) return
+    const timer = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % DEMO_TESTIMONIALS.length)
+    }, 5000)
+    return () => window.clearInterval(timer)
+  }, [paused])
+
+  const showNext = () => setActiveIndex((current) => (current + 1) % DEMO_TESTIMONIALS.length)
+  const showPrevious = () => setActiveIndex((current) => (current - 1 + DEMO_TESTIMONIALS.length) % DEMO_TESTIMONIALS.length)
+
+  return (
+    <section className="home-expansion home-testimonials" aria-labelledby="home-testimonials-title">
+      <div className="home-container">
+        <header className="home-expansion-heading home-reveal">
+          <p className="home-eyebrow">Perspectivas de la comunidad</p>
+          <h2 id="home-testimonials-title" className="home-section-title">Una idea de lo que LEGACY puede representar.</h2>
+          <p className="home-section-sub">Una mirada desde distintos roles de una comunidad educativa.</p>
+        </header>
+        <div
+          className="home-testimonial-banner"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocus={() => setPaused(true)}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false)
+          }}
+        >
+          <div className="home-testimonial-shell">
+            <div className="home-testimonial-topline">
+              <span>TESTIMONIO DE DEMOSTRACIÓN</span>
+              <span className="home-testimonial-count">{String(activeIndex + 1).padStart(2, '0')} / 03</span>
+            </div>
+            <div className="home-testimonial-layout" key={activeIndex}>
+              <TestimonialParticleMark text={active.quote} />
+              <blockquote className="sr-only" aria-live="polite" aria-atomic="true">
+                {active.role}. Ejemplo conceptual, no es una opinión real. {active.quote}
+              </blockquote>
+            </div>
+            <div className="home-testimonial-controls">
+              <p>El siguiente comentario aparece automáticamente cada 5 segundos.</p>
+              <div className="home-testimonial-actions" aria-label="Controles de testimonios">
+                <button type="button" onClick={showPrevious} aria-label="Comentario anterior"><ArrowLeft aria-hidden /></button>
+                <button type="button" onClick={showNext} aria-label="Siguiente comentario"><ArrowRight aria-hidden /></button>
+              </div>
+            </div>
+            <div className="home-testimonial-progress" role="group" aria-label="Seleccionar comentario">
+              {DEMO_TESTIMONIALS.map((item, index) => (
+                <button
+                  type="button"
+                  key={item.initial}
+                  aria-label={`Mostrar comentario ${index + 1}`}
+                  aria-current={activeIndex === index ? 'true' : undefined}
+                  onClick={() => setActiveIndex(index)}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+        <p className="home-testimonials-disclaimer">Contenido ilustrativo. Se reemplazará por testimonios auténticos únicamente cuando existan opiniones autorizadas.</p>
+      </div>
+    </section>
+  )
+}
+
+type HomeExpansionProps = { onInstitutions: () => void }
 
 export function HomeExpansion({ onInstitutions }: HomeExpansionProps) {
   return (
@@ -25,17 +129,17 @@ export function HomeExpansion({ onInstitutions }: HomeExpansionProps) {
         <div className="home-container">
           <div className="home-overview-layout">
             <header className="home-expansion-heading home-reveal">
-              <p className="home-eyebrow">Una nueva forma de proyectar lo que somos</p>
+              <p className="home-eyebrow">Qué es LEGACY</p>
               <h2 id="home-overview-title" className="home-section-title">
-                {withLegacyName('LEGACY')} convierte la identidad institucional en una experiencia digital.
+                {withLegacyName('LEGACY')} conecta la identidad institucional con la memoria de sus proyectos.
               </h2>
               <p className="home-section-sub">
-                Una plataforma creada para dar presencia, estructura y continuidad a la historia, los proyectos y el trabajo de las comunidades educativas.
+                Es una plataforma digital para presentar espacios institucionales y organizar, publicar y explorar proyectos académicos en un archivo estructurado.
               </p>
             </header>
             <div className="home-overview-note home-reveal">
-              <span className="home-overview-symbol"><Sparkles aria-hidden /></span>
-              <p>No es solo un sitio web. Es un espacio digital pensado para representar lo que una institución construye.</p>
+              <span className="home-overview-symbol"><Archive aria-hidden /></span>
+              <p>El trabajo de una comunidad educativa no debería quedar disperso. LEGACY le da un espacio donde puede consultarse, reconocerse y permanecer.</p>
             </div>
           </div>
         </div>
@@ -44,8 +148,9 @@ export function HomeExpansion({ onInstitutions }: HomeExpansionProps) {
       <section className="home-expansion home-expansion-difference" aria-labelledby="home-difference-title">
         <div className="home-container">
           <header className="home-expansion-heading home-reveal">
-            <p className="home-eyebrow">Lo que hace diferente a LEGACY</p>
-            <h2 id="home-difference-title" className="home-section-title">Tecnología con identidad. Experiencias con propósito.</h2>
+            <p className="home-eyebrow">Qué permite hacer</p>
+            <h2 id="home-difference-title" className="home-section-title">De la identidad institucional a los proyectos que la construyen.</h2>
+            <p className="home-section-sub">Las herramientas actuales de LEGACY reúnen presentación institucional, archivo académico y exploración de contenidos.</p>
           </header>
           <div className="home-difference-grid">
             {DIFFERENTIATORS.map(({ Icon, title, text }, index) => (
@@ -60,12 +165,54 @@ export function HomeExpansion({ onInstitutions }: HomeExpansionProps) {
         </div>
       </section>
 
+      <section className="home-expansion home-expansion-workflow" aria-labelledby="home-workflow-title">
+        <div className="home-container">
+          <header className="home-expansion-heading home-reveal">
+            <p className="home-eyebrow">Cómo funciona</p>
+            <h2 id="home-workflow-title" className="home-section-title">Un recorrido sencillo: organizar, publicar y descubrir.</h2>
+          </header>
+          <div className="home-difference-grid">
+            {WORKFLOW.map((step) => (
+              <article className="home-difference-item home-reveal" key={step.number}>
+                <span className="home-difference-index">{step.number}</span>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="home-expansion home-expansion-platform" aria-labelledby="home-platform-title">
+        <div className="home-container">
+          <div className="home-advantages-panel home-reveal">
+            <div>
+              <p className="home-eyebrow">Herramientas de administración</p>
+              <h2 id="home-platform-title" className="home-section-title">El espacio público se mantiene desde un entorno de gestión.</h2>
+              <p className="home-section-sub">Los administradores autorizados disponen de secciones para gestionar proyectos, recursos, historial y ajustes de su espacio institucional.</p>
+              <Link to="/admin/login" className="home-btn is-ghost mt-5 inline-flex">
+                Acceso de administración <ArrowRight className="home-btn-icon" aria-hidden />
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {ADMIN_TOOLS.map(({ Icon, label, text }) => (
+                <div key={label} className="rounded-2xl border border-white/10 bg-white/[0.035] p-4">
+                  <Icon className="mb-3 h-5 w-5 text-[#d6b878]" strokeWidth={1.5} aria-hidden />
+                  <h3 className="text-sm font-semibold text-white">{label}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-white/65">{text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="home-expansion home-expansion-advantages" aria-labelledby="home-advantages-title">
         <div className="home-container">
           <div className="home-advantages-panel home-reveal">
             <div>
-              <p className="home-eyebrow">El valor de una solución integral</p>
-              <h2 id="home-advantages-title" className="home-section-title">Una presencia que trabaja a favor de su comunidad.</h2>
+              <p className="home-eyebrow">Valor para la institución</p>
+              <h2 id="home-advantages-title" className="home-section-title">Una presencia que ayuda a dar continuidad al trabajo educativo.</h2>
             </div>
             <ul className="home-advantages-list">
               {ADVANTAGES.map((item) => (
@@ -77,21 +224,19 @@ export function HomeExpansion({ onInstitutions }: HomeExpansionProps) {
       </section>
 
       <HomeTestimonials />
-
       <section className="home-expansion home-expansion-company" aria-labelledby="home-company-title">
         <div className="home-container">
           <div className="home-company-panel home-reveal">
             <div className="home-company-orbit" aria-hidden="true" />
             <div className="home-company-copy">
               <p className="home-eyebrow">Desarrollado por Alpha Core Solutions</p>
-              <p className="home-company-name">ALPHA CORE SOLUTIONS</p>
-              <h2 id="home-company-title" className="home-section-title">Una idea digital, desarrollada con visión y responsabilidad.</h2>
+              <h2 id="home-company-title" className="home-section-title">La tecnología detrás de LEGACY.</h2>
               <p className="home-section-sub">
-                Alpha Core Solutions es el equipo detrás de {withLegacyName('LEGACY')}: diseña, desarrolla, implementa y acompaña la solución para que cada institución tenga un espacio propio.
+                Alpha Core Solutions es el equipo responsable del desarrollo, la implementación, la personalización y el respaldo tecnológico de LEGACY. Su labor conecta la plataforma con las necesidades y la identidad de cada institución.
               </p>
             </div>
-            <div className="home-company-signature" aria-label="Alpha Core Solutions desarrolla y respalda LEGACY">
-              <span>Desarrolla · Implementa · Respalda</span>
+            <div className="home-company-signature" role="group" aria-label="Alpha Core Solutions desarrolla e implementa LEGACY">
+              <span>Desarrollo · Implementación · Respaldo</span>
               <strong>{withLegacyName('LEGACY')}</strong>
             </div>
           </div>
@@ -101,14 +246,17 @@ export function HomeExpansion({ onInstitutions }: HomeExpansionProps) {
       <section className="home-expansion home-expansion-contact" aria-labelledby="home-contact-title">
         <div className="home-container">
           <div className="home-contact-panel home-reveal">
-            <p className="home-eyebrow">El siguiente paso</p>
-            <h2 id="home-contact-title" className="home-section-title">Conozca lo que puede llegar a ser su espacio en LEGACY.</h2>
-            <p className="home-section-sub">
-              Descubra las instituciones que ya cuentan con un espacio dentro del ecosistema {withLegacyName('LEGACY')}.
-            </p>
-            <button type="button" className="home-btn is-gold" onClick={onInstitutions}>
-              Conocer instituciones <ArrowRight className="home-btn-icon" aria-hidden />
-            </button>
+            <p className="home-eyebrow">Conozca el ecosistema</p>
+            <h2 id="home-contact-title" className="home-section-title">Cada institución tiene una historia. LEGACY le da un espacio.</h2>
+            <p className="home-section-sub">Explore los espacios institucionales y descubra cómo se presentan los proyectos y la memoria académica dentro de LEGACY.</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <button type="button" className="home-btn is-gold" onClick={onInstitutions}>
+                Conocer instituciones <ArrowRight className="home-btn-icon" aria-hidden />
+              </button>
+              <Link to="/explorar" className="home-btn is-ghost inline-flex">
+                Explorar el archivo <Compass className="home-btn-icon" aria-hidden />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
