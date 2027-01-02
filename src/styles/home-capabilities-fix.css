@@ -1,0 +1,135 @@
+/* Ajustes de legibilidad para la composición editorial de capacidades. */
+.home-capabilities-editorial .home-capability-editorial {
+  min-height: 228px;
+  isolation: isolate;
+}
+
+.home-capabilities-editorial .home-capability-editorial::before {
+  z-index: 0;
+  background:
+    linear-gradient(90deg, #0b0c10 0%, rgb(11 12 16 / 0.96) 48%, rgb(11 12 16 / 0.72) 100%);
+}
+
+.home-capabilities-editorial .home-capability-visual {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+  opacity: 0.42;
+  background:
+    radial-gradient(ellipse at 88% 18%, rgb(214 184 120 / 0.24), transparent 42%),
+    linear-gradient(145deg, #171923, #0b0c10 78%);
+  pointer-events: none;
+}
+
+.home-capabilities-editorial .home-capability-visual::before {
+  width: min(48%, 190px);
+  right: 4%;
+  left: auto;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.home-capabilities-editorial .home-capability-visual::after {
+  width: min(62%, 240px);
+  height: 76%;
+  right: -4%;
+  left: auto;
+  top: 12%;
+  transform: rotate(-32deg);
+}
+
+.home-capabilities-editorial .home-capability-visual-orbit {
+  width: min(66%, 250px);
+  right: -2%;
+  left: auto;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.home-capabilities-editorial .home-capability-visual-grain {
+  opacity: 0.12;
+}
+
+.home-capabilities-editorial .home-capability-icon {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  width: 54px;
+  height: 54px;
+  opacity: 0.24;
+}
+
+.home-capabilities-editorial .home-capability-content {
+  z-index: 2;
+  width: 100%;
+  padding: 30px clamp(22px, 3vw, 36px);
+}
+
+.home-capabilities-editorial .home-capability-editorial h3,
+.home-capabilities-editorial .home-capability-description,
+.home-capabilities-editorial .home-capability-eyebrow {
+  position: relative;
+  z-index: 2;
+  max-width: 32ch;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 12px #08090c;
+}
+
+.home-capabilities-editorial .home-capability-editorial h3 {
+  font-size: clamp(22px, 2.1vw, 29px);
+  line-height: 1.18;
+}
+
+.home-capabilities-editorial .home-capability-editorial .home-capability-description {
+  max-width: 48ch;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .home-capabilities-editorial .home-capabilities-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .home-capabilities-editorial .home-capability-editorial {
+    min-height: 194px;
+  }
+
+  .home-capabilities-editorial .home-capability-content {
+    padding: 26px 24px;
+  }
+
+  .home-capabilities-editorial .home-capability-icon {
+    top: 16px;
+    right: 18px;
+    width: 46px;
+    height: 46px;
+    opacity: 0.18;
+  }
+}
+
+@media (max-width: 420px) {
+  .home-capabilities-editorial .home-capability-editorial {
+    min-height: 190px;
+  }
+
+  .home-capabilities-editorial .home-capability-content {
+    padding: 24px 20px;
+  }
+
+  .home-capabilities-editorial .home-capability-editorial h3 {
+    max-width: 24ch;
+    font-size: 22px;
+  }
+
+  .home-capabilities-editorial .home-capability-editorial .home-capability-description {
+    max-width: 40ch;
+    font-size: 14px;
+  }
+}
