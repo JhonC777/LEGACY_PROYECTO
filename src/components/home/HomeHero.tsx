@@ -2,30 +2,19 @@ import { ArrowRight } from 'lucide-react'
 import { useLayoutEffect, useRef } from 'react'
 import { createHero, SLOGAN_ENDINGS } from '@/components/home/particles/heroController'
 import { SHAPE_TOTAL } from '@/components/home/particles/shapes'
-import { LEGACY_SLOGAN } from '@/lib/brand'
-
-export type HomeHeroStats = {
-  projects: number
-  participants: number
-  categories: number
-  years: string | null
-}
+import { withLegacyName } from '@/components/brand/LegacyName'
 
 type HomeHeroProps = {
-  stats: HomeHeroStats
   onExplore: () => void
-  onFragments?: () => void
+  onInstitutions?: () => void
   onScrollCue: () => void
 }
 
-const plural = (n: number, one: string, many: string) => (n === 1 ? one : many)
-
 /**
- * Hero del Home: «Legacy» fijo en Ballet, eslogan con final rotativo («deja legado.»,
- * «trasciende.»…), partículas oro/plata que componen figuras (escudo, libro, árbol, bombilla, birrete,
- * constelación) y cifras reales del archivo. Con movimiento reducido todo queda estático.
+ * Hero comercial de LEGACY. Conserva el sistema original de partículas,
+ * figuras, interacción y animación tipográfica.
  */
-export function HomeHero({ stats, onExplore, onFragments, onScrollCue }: HomeHeroProps) {
+export function HomeHero({ onExplore, onInstitutions, onScrollCue }: HomeHeroProps) {
   const heroRef = useRef<HTMLElement>(null)
   const innerRef = useRef<HTMLDivElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
@@ -79,70 +68,60 @@ export function HomeHero({ stats, onExplore, onFragments, onScrollCue }: HomeHer
         <div ref={contentRef} className="home-hero-content">
           <p className="home-hero-kicker" data-intro="1">
             <span className="home-hero-kicker-line" aria-hidden />
-            Archivo académico institucional
+            Solución digital para instituciones educativas
           </p>
 
-          {/* El lector de pantalla oye el eslogan completo; lo que se escribe es decorativo. */}
-          <h1 id="home-hero-title" className="home-hero-heading" aria-label={`LEGACY. ${LEGACY_SLOGAN}`}>
-            <span className="home-hero-wordmark" data-intro="2" aria-hidden>
-              <span className="home-hero-wordmark-text">Legacy</span>
-            </span>
-            <span className="home-hero-slogan" data-intro="3" aria-hidden>
-              <span className="home-slogan-fixed">Donde el conocimiento </span>
-              <span className="home-slogan-end">
-                {SLOGAN_ENDINGS.map((ending) => (
-                  <span key={ending} className="home-slogan-ghost">
-                    {ending}
-                  </span>
-                ))}
-                <span className="home-slogan-live">
-                  <em ref={typeTextRef} className="home-slogan-typed">
-                    {SLOGAN_ENDINGS[0]}
-                  </em>
-                  <span ref={caretRef} className="home-caret" />
-                </span>
+          <div className="home-hero-wordmark" data-intro="2" aria-hidden>
+            <span className="home-hero-wordmark-text">Legacy</span>
+          </div>
+
+          <h1 id="home-hero-title" className="home-hero-main-title" data-intro="3">
+            Transformamos la presencia digital de las instituciones educativas.
+          </h1>
+
+          <p className="home-hero-slogan" data-intro="4">
+            <span className="home-slogan-fixed">El legado de una institución </span>
+            <span className="home-slogan-end">
+              {SLOGAN_ENDINGS.map((ending) => (
+                <span key={ending} className="home-slogan-ghost">{ending}</span>
+              ))}
+              <span className="home-slogan-live">
+                <em ref={typeTextRef} className="home-slogan-typed">{SLOGAN_ENDINGS[0]}</em>
+                <span ref={caretRef} className="home-caret" />
               </span>
             </span>
-          </h1>
-          <p className="home-hero-lede" data-intro="4">
-            La plataforma donde cada institución preserva, organiza y exhibe los proyectos de grado de
-            sus estudiantes.
           </p>
 
-          <div className="home-hero-cta" data-intro="5">
+          <p className="home-hero-lede" data-intro="5">
+            Una solución digital para construir identidad, proyectar comunidades y preservar historias institucionales.
+          </p>
+
+          <div className="home-hero-cta" data-intro="6">
             <button type="button" className="home-btn is-gold" onClick={onExplore}>
-              Explorar instituciones
+              {withLegacyName('Conocer LEGACY')}
               <ArrowRight className="home-btn-icon" aria-hidden />
             </button>
-            {onFragments ? (
-              <button type="button" className="home-btn is-ghost" onClick={onFragments}>
-                Ver fragmentos
+            {onInstitutions ? (
+              <button type="button" className="home-btn is-ghost" onClick={onInstitutions}>
+                Soy una institución
               </button>
             ) : null}
           </div>
 
-          {stats.projects > 0 ? (
-            <ul className="home-hero-facts" data-intro="6" aria-label="El archivo en cifras">
-              <li>
-                <b>{stats.projects}</b> {plural(stats.projects, 'proyecto', 'proyectos')}
-              </li>
-              {stats.participants > 0 ? (
-                <li>
-                  <b>{stats.participants}</b> {plural(stats.participants, 'participante', 'participantes')}
-                </li>
-              ) : null}
-              {stats.categories > 0 ? (
-                <li>
-                  <b>{stats.categories}</b> {plural(stats.categories, 'categoría', 'categorías')}
-                </li>
-              ) : null}
-              {stats.years ? (
-                <li>
-                  <b>{stats.years}</b>
-                </li>
-              ) : null}
-            </ul>
-          ) : null}
+          <div className="home-hero-relationship" data-intro="7" role="group" aria-label="Alpha Core Solutions desarrolla, implementa y respalda LEGACY">
+            <div className="home-relationship-company">
+              <span className="home-relationship-label">Empresa responsable</span>
+              <strong>ALPHA CORE SOLUTIONS</strong>
+              <span className="home-relationship-services">Desarrolla · Implementa · Respalda</span>
+            </div>
+            <span className="home-relationship-connector" aria-hidden>
+              <i />
+            </span>
+            <div className="home-relationship-product">
+              <strong>{withLegacyName('LEGACY')}</strong>
+              <span>Solución digital educativa</span>
+            </div>
+          </div>
         </div>
 
         <div ref={stageRef} className="home-hero-stage" aria-hidden>
@@ -151,21 +130,15 @@ export function HomeHero({ stats, onExplore, onFragments, onScrollCue }: HomeHer
               <span ref={capNumRef}>I</span>
               <span className="home-cap-of">&thinsp;/&thinsp;{SHAPE_TOTAL}</span>
             </span>
-            <span className="home-cap-track">
-              <i ref={capFillRef} />
-            </span>
-            <span ref={capNameRef} className="home-cap-name">
-              El escudo
-            </span>
+            <span className="home-cap-track"><i ref={capFillRef} /></span>
+            <span ref={capNameRef} className="home-cap-name">El escudo</span>
           </p>
         </div>
       </div>
 
-      <button type="button" className="home-scroll-cue" data-intro="7" onClick={onScrollCue}>
-        <span>Descubre el archivo</span>
-        <i aria-hidden>
-          <b />
-        </i>
+      <button type="button" className="home-scroll-cue" data-intro="8" onClick={onScrollCue}>
+        <span>{withLegacyName('Descubre LEGACY')}</span>
+        <i aria-hidden><b /></i>
       </button>
     </section>
   )

@@ -29,7 +29,7 @@ export type HeroElements = {
   «Donde el conocimiento …» queda fijo; solo el final se escribe y se borra.
   El primero es el eslogan oficial (estado inicial, sin JS y con movimiento reducido).
 */
-export const SLOGAN_ENDINGS = ['deja legado.', 'trasciende.', 'inspira.', 'perdura.', 'construye futuro.'] as const
+export const SLOGAN_ENDINGS = ['merece trascender.', 'inspira a su comunidad.', 'perdura en el tiempo.'] as const
 const MODES = SHAPE_MODES
 
 /* La entrada larga se ve una vez por visita (memoria de la SPA). */
