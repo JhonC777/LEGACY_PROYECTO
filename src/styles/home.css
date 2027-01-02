@@ -2249,14 +2249,15 @@ button.home-house {
 .home-testimonial-controls p { max-width: 55ch; color: var(--home-muted); font-size: 11px; line-height: 1.5; }
 .home-testimonial-actions { display: flex; gap: 8px; }
 .home-testimonial-actions button {
-  display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid var(--home-line-gold);
+  display: grid; width: 44px; height: 44px; min-width: 44px; min-height: 44px; place-items: center; border: 1px solid var(--home-line-gold);
   border-radius: 50%; color: var(--home-gold-soft); transition: background .2s ease, color .2s ease;
 }
 .home-testimonial-actions button:hover { background: var(--home-gold); color: #111; }
 .home-testimonial-actions svg { width: 18px; height: 18px; }
 .home-testimonial-progress { display: flex; gap: 7px; margin-top: 20px; }
-.home-testimonial-progress button { width: 24px; height: 3px; padding: 0; border: 0; background: rgb(240 217 160 / .2); cursor: pointer; transition: width .25s ease, background .25s ease; }
-.home-testimonial-progress button[aria-current="true"] { width: 48px; background: var(--home-gold); }
+.home-testimonial-progress button { position: relative; display: grid; width: 44px; height: 44px; min-width: 44px; min-height: 44px; place-items: center; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.home-testimonial-progress button::before { content: ''; width: 24px; height: 3px; border-radius: 999px; background: rgb(240 217 160 / .2); transition: width .25s ease, background .25s ease; }
+.home-testimonial-progress button[aria-current="true"]::before { width: 48px; background: var(--home-gold); }
 
 @media (max-width: 760px) {
   .home-overview-layout, .home-advantages-panel { grid-template-columns: minmax(0,1fr); }
