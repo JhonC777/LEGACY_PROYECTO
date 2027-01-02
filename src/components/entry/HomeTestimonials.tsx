@@ -30,21 +30,11 @@ const SAMPLE_COMMENTS = [
   },
 ]
 
-const SR_ONLY: React.CSSProperties = {
-  position: 'absolute',
-  width: 1,
-  height: 1,
-  margin: -1,
-  padding: 0,
-  overflow: 'hidden',
-  clipPath: 'inset(50%)',
-  whiteSpace: 'nowrap',
-  border: 0,
-}
-
 export function HomeTestimonials() {
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
+  /* Texto real revelado: las partículas forman la letra y luego se funden en el texto normal. */
+  const [revealed, setRevealed] = useState(false)
   const current = SAMPLE_COMMENTS[active]
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
@@ -113,6 +103,8 @@ export function HomeTestimonials() {
       activeRef.current = next
       setActive(next)
     }
+    engine.onHoldStart = () => setRevealed(true)
+    engine.onHoldEnd = () => setRevealed(false)
 
     /* Primer comentario: reunión desde el azar (solo la primera vez). */
     if (firstRef.current) {
@@ -143,6 +135,7 @@ export function HomeTestimonials() {
   /* Al navegar con controles o puntos, las partículas se reorganizan en el comentario elegido. */
   useEffect(() => {
     activeRef.current = active
+    setRevealed(false)
     const engine = engineRef.current
     if (!engine || reducedMotion) return
     engine.setQuote(SAMPLE_COMMENTS[active].quote, firstRef.current ? 'gather' : 'morph')
@@ -170,13 +163,12 @@ export function HomeTestimonials() {
             {reducedMotion ? (
               <blockquote>“{current.quote}”</blockquote>
             ) : (
-              <>
-                {/* El canvas es decorativo: el texto real permanece accesible para lectores de pantalla. */}
-                <div ref={stageRef} className="home-testimonial-stage" aria-hidden="true">
-                  <canvas ref={canvasRef} className="home-testimonial-canvas" />
-                </div>
-                <blockquote style={SR_ONLY}>“{current.quote}”</blockquote>
-              </>
+              /* Las partículas son el efecto de llegada; al formarse la letra se revela
+                 el texto real y nítido encima, y el canvas se desvanece debajo. */
+              <div ref={stageRef} className="home-testimonial-stage">
+                <canvas ref={canvasRef} className={`home-testimonial-canvas${revealed ? ' is-revealed' : ''}`} aria-hidden="true" />
+                <blockquote className={`home-testimonial-realquote${revealed ? ' is-visible' : ''}`} aria-hidden={!revealed}>“{current.quote}”</blockquote>
+              </div>
             )}
             <p className="home-testimonial-subject">{current.subject}</p>
           </div>

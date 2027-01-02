@@ -131,6 +131,10 @@ function sampleQuote(
 export class TestimonialTextParticles {
   /** Se invoca al terminar la lectura: el dueño decide el siguiente comentario. */
   onCycleEnd: (() => void) | null = null
+  /** Se invoca al entrar en lectura estable: el dueño puede revelar el texto real. */
+  onHoldStart: (() => void) | null = null
+  /** Se invoca al abandonar la lectura: el dueño oculta el texto real antes de dispersar. */
+  onHoldEnd: (() => void) | null = null
   paused = false
 
   private canvas: HTMLCanvasElement
@@ -345,9 +349,11 @@ export class TestimonialTextParticles {
         this.phase = 'hold'
         this.t = 0
         this.dur = HOLD_DUR
+        this.onHoldStart?.()
       } else {
         // Fin de la lectura: el dueño aporta el siguiente comentario y aquí se dispersa hacia él.
         this.t = 0
+        this.onHoldEnd?.()
         const cb = this.onCycleEnd
         if (cb) cb()
         else { this.phase = 'morph'; this.dur = MORPH_DUR }
