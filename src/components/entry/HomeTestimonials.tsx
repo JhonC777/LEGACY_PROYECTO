@@ -60,7 +60,7 @@ export function HomeTestimonials() {
               <div className="home-testimonial-avatar" aria-hidden="true">{current.initials}</div>
               <div><strong>{current.name}</strong><span>{current.role}</span></div>
             </div>
-            <div className="home-testimonial-stars" aria-label="Cinco estrellas de muestra">
+            <div className="home-testimonial-stars" role="img" aria-label="Cinco estrellas, testimonio de demostración">
               {Array.from({ length: 5 }, (_, index) => <Star key={index} fill="currentColor" aria-hidden />)}
             </div>
             <blockquote>“{current.quote}”</blockquote>
