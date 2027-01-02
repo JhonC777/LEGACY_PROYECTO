@@ -1,6 +1,5 @@
 import { usePageMeta } from '@/lib/usePageMeta'
 import { useEffect, useRef } from 'react'
-import { ArrowRight } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import '@/styles/home.css'
 import { HomePurpose } from '@/components/entry/HomePurpose'
