@@ -88,20 +88,11 @@ function HomeTestimonials() {
               <span>TESTIMONIO DE DEMOSTRACIÓN</span>
               <span className="home-testimonial-count">{String(activeIndex + 1).padStart(2, '0')} / 03</span>
             </div>
-            <div className="home-testimonial-layout">
-              <div className="home-testimonial-mark" key={activeIndex}>
-                <TestimonialParticleMark index={activeIndex} />
-              </div>
-              <div className="home-testimonial-slide" key={activeIndex} aria-live="polite" aria-atomic="true">
-                <div className="home-testimonial-person">
-                  <div className="home-testimonial-avatar" aria-hidden="true">{active.initial}</div>
-                  <div>
-                    <strong>{active.role}</strong>
-                    <span>Ejemplo conceptual · No es una opinión real</span>
-                  </div>
-                </div>
-                <blockquote>“{active.quote}”</blockquote>
-              </div>
+            <div className="home-testimonial-layout" key={activeIndex}>
+              <TestimonialParticleMark text={active.quote} />
+              <blockquote className="sr-only" aria-live="polite" aria-atomic="true">
+                {active.role}. Ejemplo conceptual, no es una opinión real. {active.quote}
+              </blockquote>
             </div>
             <div className="home-testimonial-controls">
               <p>El siguiente comentario aparece automáticamente cada 5 segundos.</p>
