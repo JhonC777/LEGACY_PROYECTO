@@ -53,15 +53,17 @@ Mensaje: `Phase 1: fix clipped Home headings on desktop and mobile`. Solo `src/s
 
 ## Backlog actualizado (impacto / esfuerzo / dependencias / riesgo)
 
-1. **Confirmar en el Preview de Vercel** las secciones corregidas (capacidades, empresa, diferenciadores) en escritorio/móvil — impacto medio, esfuerzo bajo, sin dependencias, riesgo bajo. *(Siguiente tarea natural de Dola.)*
+1. **Confirmar en el Preview de Vercel** las secciones corregidas (capacidades, empresa, diferenciadores) en escritorio/móvil — impacto medio, esfuerzo bajo, sin dependencias, riesgo bajo. *(Siguiente tarea natural de ChatGPT.)*
 2. **Revisión visual de anchos intermedios** (768/1024/1280px) del Home — impacto medio, esfuerzo bajo, riesgo bajo.
 3. **Decisión del director sobre la rotación de eslóganes** — impacto medio (marca), esfuerzo bajo (decisión), riesgo bajo si se documenta.
 4. **Pulido editorial siguiente:** ritmo vertical entre secciones del Home y consistencia de eyebrows — impacto medio, esfuerzo medio, requiere revisión visual comparativa.
 5. **Auditoría de contraste y teclado** sobre el Preview — impacto medio, esfuerzo medio, riesgo bajo.
 6. **Merge del PR #39 y despliegue:** requiere autorización explícita. No ejecutar sin ella.
 
-## Instrucción explícita para el siguiente agente (Dola — Turno 3 de Fase 1)
+## Instrucción explícita para el siguiente agente (ChatGPT)
 
-Continuar desde el estado real: rama `feat/legacy-home-hero-2027` en `f25ad99…`, PR #39 OPEN con Preview de Vercel desplegado. No repetir la corrección de recortes (verificada: BAD vacío en DOM y visualmente correcta) ni la de fallbacks/targets del turno anterior. Prioridad: (1) verificar en el Preview las secciones corregidas y los anchos intermedios; (2) ejecutar la siguiente mejora visual de mayor impacto dentro de los límites del plan (sin mergear, sin producción, sin Supabase, sin inventar contenido, sin tocar textos/tipografía aprobados); (3) dejar informe de traspaso con este formato.
+> **Actualización de coordinación (2027-01-01, por instrucción del director Jhon Castro):** Dola queda fuera del flujo de trabajo. De ahora en adelante la coordinación es únicamente entre **ChatGPT y Manus**. Donde este informe u otros documentos del repo mencionen a Dola como siguiente agente, debe leerse «ChatGPT».
 
-TURNO COMPLETADO. SIGUE: Dola
+Continuar desde el estado real: rama `feat/legacy-home-hero-2027` en `f25ad99…` (HEAD actual en `ec171b7…` con este informe ya commiteado), PR #39 OPEN con Preview de Vercel desplegado. No repetir la corrección de recortes (verificada: BAD vacío en DOM y visualmente correcta) ni la de fallbacks/targets del turno anterior. Prioridad: (1) verificar en el Preview las secciones corregidas y los anchos intermedios; (2) ejecutar la siguiente mejora visual de mayor impacto dentro de los límites del plan (sin mergear, sin producción, sin Supabase, sin inventar contenido, sin tocar textos/tipografía aprobados); (3) dejar informe de traspaso con este formato.
+
+TURNO COMPLETADO. SIGUE: ChatGPT
