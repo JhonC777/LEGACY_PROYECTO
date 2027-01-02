@@ -19,6 +19,7 @@ export function TestimonialParticleMark({ index }: { index: number }) {
     let last = 0
     let nextIndex = ((index % MARKS.length) + MARKS.length) % MARKS.length
     let field: ParticleField | null = null
+    let forming = false
     let resizeObserver: ResizeObserver | null = null
 
     const setup = async () => {
@@ -42,15 +43,17 @@ export function TestimonialParticleMark({ index }: { index: number }) {
         resizeObserver.observe(canvas)
 
         const form = async (n: number) => {
-          if (!field || dead) return
+          if (!field || dead || forming) return
+          forming = true
           const name = MARKS[n % MARKS.length]
           const shape = await getShape(name)
-          if (!field || dead) return
+          if (!field || dead) { forming = false; return }
           const box = { x: 8, y: 8, w: Math.max(1, field.W - 16), h: Math.max(1, field.H - 16) }
           const targets = shapeTargets(shape, box, coarse ? 460 : 760, 71 + n * 19, 1.18)
           if (reduced) {
             field.placeStatic(targets)
             field.render(true)
+            forming = false
             return
           }
           field.formShape(targets, {
@@ -61,6 +64,7 @@ export function TestimonialParticleMark({ index }: { index: number }) {
             maxDelay: 0.85,
             everywhere: true,
           })
+          forming = false
         }
 
         await form(nextIndex)
@@ -72,7 +76,7 @@ export function TestimonialParticleMark({ index }: { index: number }) {
           last = now
           field.step(dt)
           field.render(false)
-          if (field.shapePhase() === 'drift') {
+          if (field.shapePhase() === 'drift' && !forming) {
             nextIndex = (nextIndex + 1) % MARKS.length
             void form(nextIndex)
           }
