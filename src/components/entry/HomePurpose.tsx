@@ -73,7 +73,7 @@ export function HomePurpose() {
             </article>
           ))}
         </div>
-        <div className="home-capabilities-seal" aria-label="LEGACY">
+        <div className="home-capabilities-seal" role="img" aria-label="Emblema LEGACY">
           <img className="home-capabilities-seal-mark" src="/legacy-emblem.png" alt="" />
         </div>
       </div>
