@@ -55,10 +55,8 @@ export function HomeEntry() {
         />
 
         <div className="home-section">
-          <div className="home-container">
-            <HomePurpose />
-            <HomeExpansion onInstitutions={goToInstitutions} />
-          </div>
+          <HomePurpose />
+          <HomeExpansion onInstitutions={goToInstitutions} />
         </div>
 
         <footer className="home-footer">
