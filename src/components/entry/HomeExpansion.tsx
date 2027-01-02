@@ -132,6 +132,52 @@ export function HomeExpansion({ onInstitutions }: HomeExpansionProps) {
         </div>
       </section>
 
+      <section className="home-expansion home-testimonials" aria-labelledby="home-testimonials-title">
+        <div className="home-container">
+          <header className="home-expansion-heading home-reveal">
+            <p className="home-eyebrow">Perspectivas de la comunidad</p>
+            <h2 id="home-testimonials-title" className="home-section-title">Una idea de lo que LEGACY puede representar.</h2>
+            <p className="home-section-sub">Estos textos son ejemplos conceptuales para mostrar cómo podría sentirse la experiencia desde distintos roles de una comunidad educativa.</p>
+          </header>
+          <div className="home-testimonials-grid">
+            <article className="home-testimonial-shell home-testimonial-card home-reveal">
+              <div className="home-testimonial-topline">
+                <span>TESTIMONIO DE DEMOSTRACIÓN</span>
+                <span className="home-testimonial-count">01 / 03</span>
+              </div>
+              <div className="home-testimonial-person">
+                <div className="home-testimonial-avatar" aria-hidden="true">R</div>
+                <div><strong>Perspectiva de rectoría</strong><span>Ejemplo conceptual · No es una opinión real</span></div>
+              </div>
+              <blockquote>“Es importante contar con un espacio que presente la identidad de la institución y permita conservar el trabajo que construye su comunidad.”</blockquote>
+            </article>
+            <article className="home-testimonial-shell home-testimonial-card home-reveal">
+              <div className="home-testimonial-topline">
+                <span>TESTIMONIO DE DEMOSTRACIÓN</span>
+                <span className="home-testimonial-count">02 / 03</span>
+              </div>
+              <div className="home-testimonial-person">
+                <div className="home-testimonial-avatar" aria-hidden="true">D</div>
+                <div><strong>Perspectiva docente</strong><span>Ejemplo conceptual · No es una opinión real</span></div>
+              </div>
+              <blockquote>“Organizar los proyectos en un mismo lugar facilita compartir procesos, reconocer la autoría y volver a consultar lo que se ha desarrollado.”</blockquote>
+            </article>
+            <article className="home-testimonial-shell home-testimonial-card home-reveal">
+              <div className="home-testimonial-topline">
+                <span>TESTIMONIO DE DEMOSTRACIÓN</span>
+                <span className="home-testimonial-count">03 / 03</span>
+              </div>
+              <div className="home-testimonial-person">
+                <div className="home-testimonial-avatar" aria-hidden="true">E</div>
+                <div><strong>Perspectiva estudiantil</strong><span>Ejemplo conceptual · No es una opinión real</span></div>
+              </div>
+              <blockquote>“Poder explorar proyectos de otros cursos ayuda a conocer las ideas y el trabajo que hacen parte de la vida de la institución.”</blockquote>
+            </article>
+          </div>
+          <p className="home-testimonials-disclaimer">Contenido ilustrativo. Se reemplazará por testimonios auténticos únicamente cuando existan opiniones autorizadas.</p>
+        </div>
+      </section>
+
       <section className="home-expansion home-expansion-company" aria-labelledby="home-company-title">
         <div className="home-container">
           <div className="home-company-panel home-reveal">
